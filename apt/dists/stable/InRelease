@@ -7,14 +7,14 @@ Suite: stable
 Codename: stable
 Architectures: amd64
 Components: main
-Date: Wed, 25 Nov 2026 18:50:00 UTC
+Date: Sat, 28 Nov 2026 14:38:10 UTC
 SHA256:
- 0e19320ddecde0edf9c6626196349305f93bb06a7b25882b173a787cf624f6b6 4332 main/binary-amd64/Packages
- ad8bd53e37bcb08929288a9c01d943d77b4346f6b7dbb699a2ae12df36e195d9 1930 main/binary-amd64/Packages.gz
+ c4ee537ea0a1c25b6c71c48e42636086e1526cdaca32290672e96fd94644d992 4332 main/binary-amd64/Packages
+ 8b48720280da9ece5c531d7f4e6684c03afbcd7af4afee51858d177656fa2488 1925 main/binary-amd64/Packages.gz
 -----BEGIN PGP SIGNATURE-----
 
-iHUEARYKAB0WIQRAQUnfzY2FBn3y/OMO5OxIYzw+5wUCawct2AAKCRAO5OxIYzw+
-50S+AQDRpmPJNDdPzI70rwJSIMbWV2GhU22Gk4r3Bo9GcBre1AD/SxhZQU3s7LvK
-2gwkjw6g9el2i/FRH+HyjRXYCM+E2QY=
-=bFCe
+iHUEARYKAB0WIQRAQUnfzY2FBn3y/OMO5OxIYzw+5wUCawrnUgAKCRAO5OxIYzw+
+5xNtAQDnK2vQbH3qt1zeqeCKh/W5VgI4nOFdhegM2F3KU8osdQEAqlOpDAeyKr/3
+bhpnelNfGfr2SWoPjvoEdOSC/OJ4rQU=
+=tb5o
 -----END PGP SIGNATURE-----
