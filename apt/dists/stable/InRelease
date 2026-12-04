@@ -7,14 +7,14 @@ Suite: stable
 Codename: stable
 Architectures: amd64
 Components: main
-Date: Sat, 28 Nov 2026 14:38:10 UTC
+Date: Fri, 04 Dec 2026 19:45:41 UTC
 SHA256:
- c4ee537ea0a1c25b6c71c48e42636086e1526cdaca32290672e96fd94644d992 4332 main/binary-amd64/Packages
- 8b48720280da9ece5c531d7f4e6684c03afbcd7af4afee51858d177656fa2488 1925 main/binary-amd64/Packages.gz
+ 9c6312bb6728295d206b0b865076f23d39ade8166f6eea6057d6c3e283780f16 4332 main/binary-amd64/Packages
+ c0129de030b6ad177994b49fd07fd94ff034aa50514cf58e2afe475584939293 1928 main/binary-amd64/Packages.gz
 -----BEGIN PGP SIGNATURE-----
 
-iHUEARYKAB0WIQRAQUnfzY2FBn3y/OMO5OxIYzw+5wUCawrnUgAKCRAO5OxIYzw+
-5xNtAQDnK2vQbH3qt1zeqeCKh/W5VgI4nOFdhegM2F3KU8osdQEAqlOpDAeyKr/3
-bhpnelNfGfr2SWoPjvoEdOSC/OJ4rQU=
-=tb5o
+iHUEARYKAB0WIQRAQUnfzY2FBn3y/OMO5OxIYzw+5wUCaxMYZQAKCRAO5OxIYzw+
+54/3AQC2QpQgPoTXRfgcbwhxgfsRCUWPCQVsqDf1bi9RYvcxuQD/T5isUUpk13xs
+p/nBEMekcN61jtNYPJCLNfUYYhGzYwQ=
+=RfyR
 -----END PGP SIGNATURE-----
