@@ -1,5 +1,5 @@
 Package: agentic-rust-coding-loop
-Version: 0.1.2+202612041917
+Version: 0.1.2+202612051755
 Architecture: amd64
 Installed-Size: 4548
 Maintainer: King Power Allah
@@ -7,13 +7,13 @@ Priority: optional
 Depends: libwebkit2gtk-4.1-0, libgtk-3-0
 Description: Agentic Rust Coding Loop — C/C++ to Rust, the agentic coding loop
  (none)
-Filename: pool/main/agentic-rust-coding-loop_0.1.2+202612041917_amd64.deb
-Size: 1736526
-MD5sum: 300ad1ee115b32e95508757bcc0a3710
-SHA256: eeab18b5126a007fc1b2ad7b9b6c09d669882f70d5cf679ccd84f267f7f38ea7
+Filename: pool/main/agentic-rust-coding-loop_0.1.2+202612051755_amd64.deb
+Size: 1736674
+MD5sum: b82f80483793221859eeb9722c90f8ee
+SHA256: c1ace6f72935686aa4c7f903f34485532244c2235c8188a0ed77c50c38081269
 
 Package: bot-blockk
-Version: 1.0.4+202612041917
+Version: 1.0.4+202612051755
 Architecture: amd64
 Installed-Size: 31433
 Maintainer: King Power Allah <CipherX1Logistics>
@@ -21,13 +21,13 @@ Priority: optional
 Depends: libwebkit2gtk-4.1-0, libgtk-3-0
 Description: Local firewall for AI agents & crypto malware
  Bot Blockk stops AI agents and malware before they do damage: wallet drains, key theft and destructive commands. Every new program and script is checked against crypto-malware rules (wallet stealers, seed-phrase thieves, clipboard swappers) the moment it starts, and a built-in file scanner checks anything you download. Everything runs on your computer; nothing is uploaded. By CipherX1 Logistics.
-Filename: pool/main/bot-blockk_1.0.4+202612041917_amd64.deb
-Size: 9313826
-MD5sum: d854bdde2df7151808bcd5d3b5897fed
-SHA256: 29bdd5a4766d14903bfe7cef6f17d4af544f3d5c0ac45984f10d20ee25ff3193
+Filename: pool/main/bot-blockk_1.0.4+202612051755_amd64.deb
+Size: 9313830
+MD5sum: 83c4580e6c7ab889cafd6c7301df42cc
+SHA256: 3b236911c1d95d5c68b1c62e46a9104d8052703034cfb4d99d89e6cf847327d0
 
 Package: keyguardian
-Version: 0.1.0+202612041917
+Version: 0.1.0+202612051755
 Section: utils
 Priority: optional
 Architecture: amd64
@@ -39,13 +39,13 @@ Description: KeyGuardian - runtime key-rotation guard for XPR Network L1
  unauthorized change appears. With Guardian, one tap on your YubiKey signs an
  emergency rotation that moves the account to your backup key. Non-custodial:
  it never holds your keys or moves funds. Opens the local cockpit in your browser.
-Filename: pool/main/keyguardian_0.1.0+202612041917_amd64.deb
-Size: 1134164
-MD5sum: 9f5748845370a04660e9beef7aaf1a3b
-SHA256: 1fdc68ab7feeab27e543c5267147cf8b4fe6c12a6116e85ab45b8712ddb58191
+Filename: pool/main/keyguardian_0.1.0+202612051755_amd64.deb
+Size: 1133954
+MD5sum: 21e472b936fdc6a5385afa32d5ddaecf
+SHA256: b10b352ee0c0a6d119d440dbf58b079cbcba6467764b2e2c899b6daaa4875b7e
 
 Package: pay-shield
-Version: 1.0.4+202612041917
+Version: 1.0.4+202612051755
 Architecture: amd64
 Installed-Size: 10041
 Maintainer: King Power Allah <CipherX1Logistics>
@@ -53,13 +53,13 @@ Priority: optional
 Depends: libwebkit2gtk-4.1-0, libgtk-3-0
 Description: PayShield — The Clear Check for Every Invoice
  (none)
-Filename: pool/main/pay-shield_1.0.4+202612041917_amd64.deb
-Size: 3374194
-MD5sum: 6b349a9695d1ef0c40213ff734ebfb6d
-SHA256: d1b436138257a7cbd6afbc6eef518d5a6c2cd2e32cb08965fc4009278c8bf5a6
+Filename: pool/main/pay-shield_1.0.4+202612051755_amd64.deb
+Size: 3374218
+MD5sum: 63c9cc7ec7dfe1a26dc8d96a9c44d323
+SHA256: ea5fd6d1e7fbf55a78827d1a68eb6c23790186083eab4f1b0560e8ae5719f85a
 
 Package: rugalert
-Version: 0.1.0+202612041917
+Version: 0.1.0+202612051755
 Section: utils
 Priority: optional
 Architecture: amd64
@@ -72,28 +72,30 @@ Description: RugAlert - rug-pull risk scanner for XPR Network
  bot oracle (/oracle) + on-demand scan (/scan). Explainable and fail-safe: it
  never issues a CRITICAL call on data it could not fully read. Non-custodial -
  never signs, holds a key, or moves funds.
-Filename: pool/main/rugalert_0.1.0+202612041917_amd64.deb
-Size: 863954
-MD5sum: dd937d8b703d97e94b482d03c65a62d3
-SHA256: 909e491ef6216efaf5ea68cb66865f64d6b52a018a923c76cb015703b17e52b2
+Filename: pool/main/rugalert_0.1.0+202612051755_amd64.deb
+Size: 863996
+MD5sum: d4dfc6684dcb734a85f02ca7dca6a57d
+SHA256: 352444f92723cd2b58b1b438dde9c4756bd85b96f8d35104cb57c0aba13445ae
 
 Package: rust-matrix-console
-Version: 1.0.0+202612041917
+Version: 1.0.0+202612051755
 Section: utils
 Priority: optional
 Architecture: amd64
-Depends: xdg-utils, curl
+Depends: xdg-utils, curl, libpcsclite1, pcscd
 Maintainer: King Power Allah <CipherX1Logistics>
-Installed-Size: 19664
+Installed-Size: 19872
 Description: Rust Matrix - secure sandbox + Mission Control for AI agents
  Includes the Rust Matrix engine: untrusted agent code (.wasm/.wat) runs in a
  WebAssembly sandbox with nothing granted (deny-by-default), memory and time
  caps, and a tamper-evident hash-chained audit. Mission Control (opens in your
  browser) gates agent actions, trips an anomaly circuit-breaker, and has an
- operator kill. Command line: rust-matrix-engine. C library and header for
+ operator kill. A YubiKey is required: Mission Control starts locked and
+ unlocks with a touch (plus your PIN, if you keep that on); you choose which
+ actions need a tap. Command line: rust-matrix-engine. C library and header for
  embedding: /usr/lib/rust-matrix/librust_matrix.so, /usr/include/rust_matrix.h.
-Filename: pool/main/rust-matrix-console_1.0.0+202612041917_amd64.deb
-Size: 6607838
-MD5sum: cc041cb2e6fb0bcc011150cfaf573014
-SHA256: b4035f398c812df12f4f24927a4d9df8bb656aadbf9f87b17da9e7fe16ecce32
+Filename: pool/main/rust-matrix-console_1.0.0+202612051755_amd64.deb
+Size: 6685586
+MD5sum: 1011a4f62f48c7f7817ebcd7b0983b8b
+SHA256: 4449770048967b8eb532d810727531c69e1bcff04d3d6477ffab4ebcb8befc2c
 
