@@ -13,18 +13,18 @@ MD5sum: 0fb6983a2298dac15cac0f0216300b9c
 SHA256: e63a9e08109bddd93c8315960efa0c9c7fcae65a95248417ce0b1c3547e752c7
 
 Package: bot-blockk
-Version: 1.0.5+202612060121
+Version: 1.0.5+202612060303
 Architecture: amd64
-Installed-Size: 31640
+Installed-Size: 31644
 Maintainer: King Power Allah <CipherX1Logistics>
 Priority: optional
 Depends: libwebkit2gtk-4.1-0, libgtk-3-0
 Description: Local firewall for AI agents & crypto malware
  Bot Blockk stops AI agents and malware before they do damage: wallet drains, key theft and destructive commands. Every new program and script is checked against crypto-malware rules (wallet stealers, seed-phrase thieves, clipboard swappers) the moment it starts, and a built-in file scanner checks anything you download. Everything runs on your computer; nothing is uploaded. By CipherX1 Logistics.
-Filename: pool/main/bot-blockk_1.0.5+202612060121_amd64.deb
-Size: 9397098
-MD5sum: 3bcb202d8d331e5c84725218ebcb98ed
-SHA256: d3d17c646e2a8f9047a1c9ab7ef61d1ab4291e789c6acd3934ca1e6c81e80b73
+Filename: pool/main/bot-blockk_1.0.5+202612060303_amd64.deb
+Size: 9398572
+MD5sum: abc6d38eef666150778ef892cfedfba7
+SHA256: 20c7ba543c262f0104462357cdce3a6494f31762883541cb33e786681c16c689
 
 Package: keyguardian
 Version: 0.1.0+202612060121
@@ -45,18 +45,18 @@ MD5sum: 3a8a81a166317c2a0f6aff1a255f1d8d
 SHA256: 8aa921fe52f605a4c8e3f90c75cadbceb92d68059e40799565497ee097309276
 
 Package: pay-shield
-Version: 1.0.4+202612060121
+Version: 1.0.5+202612060308
 Architecture: amd64
-Installed-Size: 10041
+Installed-Size: 10048
 Maintainer: King Power Allah <CipherX1Logistics>
 Priority: optional
 Depends: libwebkit2gtk-4.1-0, libgtk-3-0
 Description: PayShield — The Clear Check for Every Invoice
  (none)
-Filename: pool/main/pay-shield_1.0.4+202612060121_amd64.deb
-Size: 3374236
-MD5sum: 261db1418371122c2408970d4616d29f
-SHA256: 5521ec48afa90dbb8d130b7dca4a2c9801163983446f7dea94c6d0e26a43d281
+Filename: pool/main/pay-shield_1.0.5+202612060308_amd64.deb
+Size: 3380940
+MD5sum: a6f13d294de7f940c52dbc1652ea8011
+SHA256: eb96d380ccb4cfbd3f1e3f2da7d2889613a8685aadad8973902487fe19d085b4
 
 Package: rugalert
 Version: 0.1.0+202612060121
