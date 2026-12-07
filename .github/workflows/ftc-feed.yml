@@ -5,7 +5,7 @@
 name: FTC reported numbers
 on:
   schedule:
-    - cron: '41 18 * * *'   # daily 18:41 UTC, after the FTC's weekday update (~noon ET)
+    - cron: '41 */3 * * *'  # every 3 hours; each run stops at the FTC's hourly limit and resumes next run
   workflow_dispatch:
 permissions:
   contents: write
@@ -30,7 +30,7 @@ jobs:
       - name: Fetch reported numbers from api.ftc.gov
         env:
           FTC_API_KEY: ${{ secrets.FTC_API_KEY }}
-        run: tools/ftc-feed/target/release/ftc-feed fetch data/ftc/days 800
+        run: tools/ftc-feed/target/release/ftc-feed fetch data/ftc/days 450
       - name: Build and sign the 30-day list
         env:
           FTC_SIGN_KEY: ${{ secrets.FTC_SIGN_KEY }}

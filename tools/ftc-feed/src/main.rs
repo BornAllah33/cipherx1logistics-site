@@ -8,7 +8,7 @@
 //! only reads a list that signature checks out on.
 //!
 //!   ftc-feed keygen                     new signing key: secret → stdout, public → stderr
-//!   ftc-feed fetch <days-dir> [budget]  fetch missing/recent days (≤ budget requests)
+//!   ftc-feed fetch <days-dir> [budget]  fetch missing/unsettled days (≤ budget requests)
 //!   ftc-feed build <days-dir> <list> <sig>
 //!
 //! Outbound: only https://api.ftc.gov. Keys are read from the environment,
@@ -36,8 +36,10 @@ pub const KPA_GEMATRIA_8: u32 = 152;
 
 const API: &str = "https://api.ftc.gov/v0/dnc-complaints";
 const PAGE: u64 = 50;
-/// Days refetched every run, because late reports can still arrive.
-const REFRESH_DAYS: i64 = 3;
+/// A day is fetched again once it is this many days old, because late
+/// reports can still arrive; after that second fetch it is final.
+const SETTLE_DAYS: i64 = 7;
+const RATE_LIMITED: &str = "FTC hourly limit reached";
 /// Never more than this many reports in one day (a guard, far above real volume).
 const MAX_PER_DAY: u64 = 200_000;
 
@@ -61,7 +63,9 @@ fn as_count(v: &serde_json::Value) -> Option<u64> {
 /// empty day, not an error.
 pub fn read_page(doc: &serde_json::Value) -> Option<(Vec<u64>, Option<u64>)> {
     let data = doc.get("data")?.as_array()?;
-    let total = doc.get("meta").and_then(|m| m.get("records-total")).and_then(as_count);
+    // The FTC spells it "records-total", and "record-total" on empty answers.
+    let meta = doc.get("meta");
+    let total = meta.and_then(|m| m.get("records-total").or_else(|| m.get("record-total"))).and_then(as_count);
     let nums = data
         .iter()
         .filter_map(|r| r.get("attributes")?.get("company-phone-number")?.as_str())
@@ -92,23 +96,44 @@ pub fn describe(doc: &serde_json::Value) -> String {
     }
 }
 
-/// "number count" lines for one day, sorted.
-pub fn day_text(counts: &BTreeMap<u64, u32>) -> String {
-    counts.iter().map(|(n, c)| format!("{n:010} {c}\n")).collect()
+/// One day's file: "# fetched YYYY-MM-DD", then "number count" lines, sorted.
+pub fn day_text(fetched: i64, counts: &BTreeMap<u64, u32>) -> String {
+    let mut s = format!("# fetched {}\n", fmt_date(fetched));
+    s.extend(counts.iter().map(|(n, c)| format!("{n:010} {c}\n")));
+    s
+}
+
+/// When a day file was fetched (None for a file without the line).
+pub fn fetched_on(text: &str) -> Option<i64> {
+    parse_date(text.lines().next()?.strip_prefix("# fetched ")?)
+}
+
+/// Fetch this day? Yes if we don't have it, or we fetched it before it
+/// settled and haven't fetched it again since it did.
+pub fn needs_fetch(day: i64, fetched: Option<i64>, today: i64) -> bool {
+    match fetched {
+        None => true,
+        Some(f) => f.saturating_sub(day) < SETTLE_DAYS && today.saturating_sub(day) >= SETTLE_DAYS,
+    }
 }
 
 pub fn parse_day(text: &str) -> Option<BTreeMap<u64, u32>> {
     let mut m = BTreeMap::new();
-    for l in text.lines().filter(|l| !l.trim().is_empty()) {
+    for l in text.lines().filter(|l| !l.trim().is_empty() && !l.starts_with('#')) {
         let (n, c) = l.split_once(' ')?;
         m.insert(ten_digits(n)?, c.trim().parse().ok()?);
     }
     Some(m)
 }
 
-/// Add up the days in [to - 29, to] into sorted list rows.
+/// Add up the unbroken run of days ending at `to` (at most 30) into sorted
+/// list rows. A missing day ends the run, so the dates the list states are
+/// exactly the days it contains.
 pub fn merge(days: &BTreeMap<i64, BTreeMap<u64, u32>>, to: i64) -> (i64, Vec<(u64, u32)>) {
-    let from = to.saturating_sub(WINDOW_DAYS.saturating_sub(1));
+    let mut from = to;
+    while to.saturating_sub(from) < WINDOW_DAYS.saturating_sub(1) && days.contains_key(&from.saturating_sub(1)) {
+        from = from.saturating_sub(1);
+    }
     let mut all: BTreeMap<u64, u32> = BTreeMap::new();
     for (_, m) in days.range(from..=to) {
         for (n, c) in m {
@@ -116,8 +141,7 @@ pub fn merge(days: &BTreeMap<i64, BTreeMap<u64, u32>>, to: i64) -> (i64, Vec<(u6
             *e = e.saturating_add(*c);
         }
     }
-    let first = days.range(from..=to).next().map(|(d, _)| *d).unwrap_or(from);
-    (first, all.into_iter().filter(|(_, c)| *c > 0).collect())
+    (from, all.into_iter().filter(|(_, c)| *c > 0).collect())
 }
 
 fn fetch_day(agent: &ureq::Agent, key: &str, day: i64, budget: &mut u32) -> Result<BTreeMap<u64, u32>, String> {
@@ -128,22 +152,16 @@ fn fetch_day(agent: &ureq::Agent, key: &str, day: i64, budget: &mut u32) -> Resu
             return Err("request budget used up".into());
         }
         *budget = budget.saturating_sub(1);
-        let mut tries = 0u32;
-        let doc: serde_json::Value = loop {
-            match agent.get(&page_url(day, offset)).set("X-Api-Key", key).call() {
-                Ok(r) => {
-                    use std::io::Read;
-                    let mut body = String::new();
-                    r.into_reader().take(4 * 1024 * 1024).read_to_string(&mut body).map_err(|_| "unreadable answer".to_string())?;
-                    break serde_json::from_str(&body).map_err(|_| "unreadable answer".to_string())?;
-                }
-                Err(ureq::Error::Status(429, _)) if tries < 3 => {
-                    tries = tries.saturating_add(1);
-                    std::thread::sleep(Duration::from_secs(90));
-                }
-                Err(ureq::Error::Status(code, _)) => return Err(format!("api.ftc.gov answered {code}")),
-                Err(_) => return Err("no connection to api.ftc.gov".into()),
+        let doc: serde_json::Value = match agent.get(&page_url(day, offset)).set("X-Api-Key", key).call() {
+            Ok(r) => {
+                use std::io::Read;
+                let mut body = String::new();
+                r.into_reader().take(4 * 1024 * 1024).read_to_string(&mut body).map_err(|_| "unreadable answer".to_string())?;
+                serde_json::from_str(&body).map_err(|_| "unreadable answer".to_string())?
             }
+            Err(ureq::Error::Status(429, _)) => return Err(RATE_LIMITED.into()),
+            Err(ureq::Error::Status(code, _)) => return Err(format!("api.ftc.gov answered {code}")),
+            Err(_) => return Err("no connection to api.ftc.gov".into()),
         };
         let (nums, total) = read_page(&doc).ok_or_else(|| format!("unexpected answer shape: {}", describe(&doc)))?;
         if total.is_some_and(|t| t > MAX_PER_DAY) || offset > MAX_PER_DAY {
@@ -174,24 +192,27 @@ fn cmd_fetch(dir: &Path, budget: u32) -> Result<(), String> {
         .redirects(0)
         .user_agent("CipherX1-ftc-feed (PayShield)")
         .build();
-    let yesterday = today().saturating_sub(1);
+    let now = today();
+    let yesterday = now.saturating_sub(1);
     let mut budget = budget;
     let mut failed = 0u32;
     for back in 0..WINDOW_DAYS {
         let day = yesterday.saturating_sub(back);
         let file = dir.join(format!("{}.txt", fmt_date(day)));
-        if file.exists() && back >= REFRESH_DAYS {
+        let fetched = std::fs::read_to_string(&file).ok().and_then(|t| fetched_on(&t));
+        if !needs_fetch(day, fetched, now) {
             continue;
         }
         match fetch_day(&agent, &key, day, &mut budget) {
             Ok(c) => {
-                std::fs::write(&file, day_text(&c)).map_err(|e| e.to_string())?;
+                std::fs::write(&file, day_text(now, &c)).map_err(|e| e.to_string())?;
                 println!("{}: {} numbers", fmt_date(day), c.len());
             }
             Err(e) => {
                 failed = failed.saturating_add(1);
                 println!("{}: not updated ({e})", fmt_date(day));
-                if budget == 0 {
+                if budget == 0 || e == RATE_LIMITED {
+                    println!("stopping this run; the rest continues next run");
                     break;
                 }
             }
@@ -258,7 +279,7 @@ fn main() -> ExitCode {
     let args: Vec<String> = std::env::args().skip(1).collect();
     let r = match args.iter().map(String::as_str).collect::<Vec<_>>().as_slice() {
         ["keygen"] => cmd_keygen(),
-        ["fetch", dir] => cmd_fetch(Path::new(dir), 800),
+        ["fetch", dir] => cmd_fetch(Path::new(dir), 450),
         ["fetch", dir, b] => b.parse().map_err(|_| "budget must be a number".to_string()).and_then(|b| cmd_fetch(Path::new(dir), b)),
         ["build", dir, list, sig] => cmd_build(Path::new(dir), Path::new(list), Path::new(sig)),
         _ => Err("usage: ftc-feed keygen | fetch <days-dir> [budget] | build <days-dir> <list> <sig>".into()),
@@ -301,6 +322,7 @@ mod tests {
         assert_eq!(read_page(&doc), Some((vec![2_015_551_234, 8_885_550_100], Some(4))));
         assert_eq!(read_page(&json!({"data":[],"meta":{"records-total":"120"}})), Some((vec![], Some(120))));
         assert_eq!(read_page(&json!({"data":[]})), Some((vec![], None)));
+        assert_eq!(read_page(&json!({"data":[],"meta":{"record-total":0,"records-this-page":0}})), Some((vec![], Some(0))));
         assert_eq!(read_page(&json!({"oops":1})), None);
         assert!(describe(&json!({"error":{"code":"API_KEY_INVALID"}})).contains("API_KEY_INVALID"));
     }
@@ -312,13 +334,30 @@ mod tests {
         let mut b = BTreeMap::new();
         b.insert(2_015_551_234, 1);
         b.insert(8_885_550_100, 5);
-        assert_eq!(parse_day(&day_text(&a)), Some(a.clone()));
+        assert_eq!(parse_day(&day_text(20_794, &a)), Some(a.clone()));
+        assert_eq!(fetched_on(&day_text(20_794, &a)), Some(20_794));
         let mut days = BTreeMap::new();
+        for d in 20_764..=20_793 {
+            days.insert(d, BTreeMap::new());
+        }
         days.insert(20_793, a.clone());
         days.insert(20_764, b.clone()); // exactly 30 days back from 20_793 → in
-        days.insert(20_763, b); // 31 days back → out
+        days.insert(20_763, b.clone()); // 31 days back → out
         let (from, rows) = merge(&days, 20_793);
         assert_eq!(from, 20_764);
         assert_eq!(rows, vec![(2_015_551_234, 3), (8_885_550_100, 5)]);
+        // A gap ends the run: the list never claims days it doesn't have.
+        days.remove(&20_780);
+        let (from, rows) = merge(&days, 20_793);
+        assert_eq!(from, 20_781);
+        assert_eq!(rows, vec![(2_015_551_234, 2)]);
+    }
+
+    #[test]
+    fn each_day_is_fetched_until_it_settles() {
+        assert!(needs_fetch(100, None, 101));
+        assert!(!needs_fetch(100, Some(101), 102)); // fetched, not settled yet
+        assert!(needs_fetch(100, Some(101), 107)); // settled → fetch once more
+        assert!(!needs_fetch(100, Some(107), 108)); // final
     }
 }
