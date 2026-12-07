@@ -1,0 +1,45 @@
+# CipherX1 — daily FTC reported-numbers list for PayShield.
+# by King Power Allah — 8, Build or Destroy — peace!
+# Reads only api.ftc.gov (key in the FTC_API_KEY secret), signs the list with
+# the FTC_SIGN_KEY secret, and publishes data/ftc-reports.txt + .sig on the site.
+name: FTC reported numbers
+on:
+  schedule:
+    - cron: '41 18 * * *'   # daily 18:41 UTC, after the FTC's weekday update (~noon ET)
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: ftc-feed
+  cancel-in-progress: false
+jobs:
+  feed:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+            tools/ftc-feed/target
+          key: ftc-feed-${{ hashFiles('tools/ftc-feed/Cargo.lock') }}
+      - name: Build (Matrix Rust, locked dependencies)
+        run: cargo build --release --locked --manifest-path tools/ftc-feed/Cargo.toml
+      - name: Fetch reported numbers from api.ftc.gov
+        env:
+          FTC_API_KEY: ${{ secrets.FTC_API_KEY }}
+        run: tools/ftc-feed/target/release/ftc-feed fetch data/ftc/days 800
+      - name: Build and sign the 30-day list
+        env:
+          FTC_SIGN_KEY: ${{ secrets.FTC_SIGN_KEY }}
+        run: tools/ftc-feed/target/release/ftc-feed build data/ftc/days data/ftc-reports.txt data/ftc-reports.sig
+      - name: Publish
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/ftc data/ftc-reports.txt data/ftc-reports.sig
+          if git diff --cached --quiet; then echo "no change"; exit 0; fi
+          git commit -q -m "FTC reported numbers: $(date -u +%F)"
+          git push -q
