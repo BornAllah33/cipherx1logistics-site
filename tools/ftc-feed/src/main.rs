@@ -51,16 +51,45 @@ pub fn page_url(day: i64, offset: u64) -> String {
     format!("{API}?created_date=%22{}%22&items_per_page={PAGE}&offset={offset}&sort_order=ASC", fmt_date(day))
 }
 
-/// The reported numbers on one API page, and the total the FTC says it has.
-pub fn read_page(doc: &serde_json::Value) -> Option<(Vec<u64>, u64)> {
-    let total = doc.get("meta")?.get("records-total")?.as_u64()?;
+fn as_count(v: &serde_json::Value) -> Option<u64> {
+    v.as_u64().or_else(|| v.as_str()?.trim().parse().ok())
+}
+
+/// The reported numbers on one API page, and the total the FTC says it has
+/// (None when the answer doesn't say — then paging stops at a short page).
+/// The FTC leaves the totals out of empty answers, so `{"data":[]}` is an
+/// empty day, not an error.
+pub fn read_page(doc: &serde_json::Value) -> Option<(Vec<u64>, Option<u64>)> {
     let data = doc.get("data")?.as_array()?;
+    let total = doc.get("meta").and_then(|m| m.get("records-total")).and_then(as_count);
     let nums = data
         .iter()
         .filter_map(|r| r.get("attributes")?.get("company-phone-number")?.as_str())
         .filter_map(ten_digits)
         .collect();
     Some((nums, total))
+}
+
+/// A short, key-free description of an answer we couldn't read, for the log.
+pub fn describe(doc: &serde_json::Value) -> String {
+    match doc {
+        serde_json::Value::Object(m) => {
+            let keys: Vec<&str> = m.keys().map(String::as_str).take(8).collect();
+            let mut d = format!("keys [{}]", keys.join(", "));
+            for k in ["meta", "error", "errors", "message"] {
+                if let Some(v) = m.get(k) {
+                    let t: String = v.to_string().chars().take(160).collect();
+                    d.push_str(&format!("; {k}={t}"));
+                }
+            }
+            if let Some(first) = m.get("data").and_then(|v| v.as_array()).and_then(|a| a.first()) {
+                let t: String = first.to_string().chars().take(240).collect();
+                d.push_str(&format!("; first={t}"));
+            }
+            d
+        }
+        other => format!("not an object: {}", other.to_string().chars().take(120).collect::<String>()),
+    }
 }
 
 /// "number count" lines for one day, sorted.
@@ -116,17 +145,21 @@ fn fetch_day(agent: &ureq::Agent, key: &str, day: i64, budget: &mut u32) -> Resu
                 Err(_) => return Err("no connection to api.ftc.gov".into()),
             }
         };
-        let (nums, total) = read_page(&doc).ok_or("unexpected answer shape")?;
-        if total > MAX_PER_DAY {
-            return Err(format!("{total} records is beyond the guard"));
+        let (nums, total) = read_page(&doc).ok_or_else(|| format!("unexpected answer shape: {}", describe(&doc)))?;
+        if total.is_some_and(|t| t > MAX_PER_DAY) || offset > MAX_PER_DAY {
+            return Err("more records than the guard allows".into());
         }
-        let got = u64::try_from(nums.len()).unwrap_or(0);
+        let rows = doc.get("data").and_then(|d| d.as_array()).map_or(0, Vec::len);
         for n in nums {
             let e = counts.entry(n).or_insert(0);
             *e = e.saturating_add(1);
         }
         offset = offset.saturating_add(PAGE);
-        if got == 0 || offset >= total {
+        let short_page = u64::try_from(rows).unwrap_or(0) < PAGE;
+        if rows == 0 || short_page || total.is_some_and(|t| offset >= t) {
+            if counts.is_empty() {
+                return Err(format!("no reports returned ({})", describe(&doc)));
+            }
             return Ok(counts);
         }
         std::thread::sleep(Duration::from_millis(300));
@@ -265,8 +298,11 @@ mod tests {
             {"type":"dnc_complaint","id":"c","attributes":{"subject":"no number"}},
             {"type":"dnc_complaint","id":"d","attributes":{"company-phone-number":"8885550100"}}],
             "meta":{"records-this-page":4,"records-total":4}});
-        assert_eq!(read_page(&doc), Some((vec![2_015_551_234, 8_885_550_100], 4)));
+        assert_eq!(read_page(&doc), Some((vec![2_015_551_234, 8_885_550_100], Some(4))));
+        assert_eq!(read_page(&json!({"data":[],"meta":{"records-total":"120"}})), Some((vec![], Some(120))));
+        assert_eq!(read_page(&json!({"data":[]})), Some((vec![], None)));
         assert_eq!(read_page(&json!({"oops":1})), None);
+        assert!(describe(&json!({"error":{"code":"API_KEY_INVALID"}})).contains("API_KEY_INVALID"));
     }
 
     #[test]
