@@ -251,7 +251,7 @@ fn cmd_build(dir: &Path, list: &Path, sig: &Path) -> Result<(), String> {
     }
     let to = *days.keys().next_back().ok_or("no days fetched yet")?;
     let (from, rows) = merge(&days, to);
-    let text = render(from, to, &rows);
+    let text = render(from, to, today().max(to), &rows);
     if ftclist::parse(&text).is_none() {
         return Err("built list did not read back".into());
     }

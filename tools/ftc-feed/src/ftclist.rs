@@ -6,12 +6,15 @@
 //! it). The list is plain text so anyone can read exactly what it says:
 //!
 //! ```text
-//! CX1-FTC-REPORTS 1
+//! CX1-FTC-REPORTS 2
 //! from 2026-11-07
 //! to 2026-12-06
+//! built 2026-12-08
 //! 2015551234 3
 //! ```
 //!
+//! "from"/"to" are the report days the list contains (the FTC publishes
+//! each day's reports a few days late); "built" is the day the job signed it.
 //! Each line after the header is a ten-digit North American number and how
 //! many times consumers reported it to the FTC in that date range, sorted by
 //! number. The FTC says these reports are not verified, so PayShield words
@@ -19,7 +22,7 @@
 
 use ed25519_dalek::{Signature, VerifyingKey};
 
-pub const MAGIC: &str = "CX1-FTC-REPORTS 1";
+pub const MAGIC: &str = "CX1-FTC-REPORTS 2";
 /// Days of reports a list covers.
 pub const WINDOW_DAYS: i64 = 30;
 /// Largest list PayShield will read (bytes).
@@ -99,6 +102,8 @@ pub fn ten_digits(s: &str) -> Option<u64> {
 pub struct List {
     pub from: i64,
     pub to: i64,
+    /// The day the list was built and signed.
+    pub built: i64,
     /// (number, reports), sorted by number, numbers unique.
     pub rows: Vec<(u64, u32)>,
 }
@@ -110,8 +115,8 @@ impl List {
 }
 
 /// Write a list. `rows` must be sorted and unique (the builder makes them so).
-pub fn render(from: i64, to: i64, rows: &[(u64, u32)]) -> String {
-    let mut s = format!("{MAGIC}\nfrom {}\nto {}\n", fmt_date(from), fmt_date(to));
+pub fn render(from: i64, to: i64, built: i64, rows: &[(u64, u32)]) -> String {
+    let mut s = format!("{MAGIC}\nfrom {}\nto {}\nbuilt {}\n", fmt_date(from), fmt_date(to), fmt_date(built));
     for (n, c) in rows {
         s.push_str(&format!("{n:010} {c}\n"));
     }
@@ -127,7 +132,8 @@ pub fn parse(text: &str) -> Option<List> {
     }
     let from = parse_date(lines.next()?.strip_prefix("from ")?)?;
     let to = parse_date(lines.next()?.strip_prefix("to ")?)?;
-    if to < from {
+    let built = parse_date(lines.next()?.strip_prefix("built ")?)?;
+    if to < from || built < to {
         return None;
     }
     let mut rows: Vec<(u64, u32)> = Vec::new();
@@ -143,7 +149,7 @@ pub fn parse(text: &str) -> Option<List> {
         }
         rows.push((n, c));
     }
-    Some(List { from, to, rows })
+    Some(List { from, to, built, rows })
 }
 
 pub fn hex(bytes: &[u8]) -> String {
@@ -204,7 +210,7 @@ mod tests {
     #[test]
     fn render_parse_round_trip() {
         let rows = vec![(2_015_551_234, 3), (8_885_550_100, 41)];
-        let t = render(20_765, 20_794, &rows);
+        let t = render(20_765, 20_794, 20_795, &rows);
         let l = parse(&t).unwrap();
         assert_eq!(l.rows, rows);
         assert_eq!(l.reports(8_885_550_100), Some(41));
@@ -213,9 +219,13 @@ mod tests {
 
     #[test]
     fn strict_parse() {
-        assert!(parse("CX1-FTC-REPORTS 1\nfrom 2026-11-07\nto 2026-12-06\n8885550100 2\n2015551234 1\n").is_none());
-        assert!(parse("CX1-FTC-REPORTS 1\nfrom 2026-11-07\nto 2026-12-06\n2015551234 0\n").is_none());
-        assert!(parse("CX1-FTC-REPORTS 1\nfrom 2026-12-07\nto 2026-12-06\n").is_none());
+        let h = "CX1-FTC-REPORTS 2\nfrom 2026-11-07\nto 2026-12-06\nbuilt 2026-12-08\n";
+        assert!(parse(h).is_some());
+        assert!(parse(&format!("{h}8885550100 2\n2015551234 1\n")).is_none());
+        assert!(parse(&format!("{h}2015551234 0\n")).is_none());
+        assert!(parse("CX1-FTC-REPORTS 2\nfrom 2026-12-07\nto 2026-12-06\nbuilt 2026-12-08\n").is_none());
+        assert!(parse("CX1-FTC-REPORTS 2\nfrom 2026-11-07\nto 2026-12-06\nbuilt 2026-12-05\n").is_none());
+        assert!(parse("CX1-FTC-REPORTS 1\nfrom 2026-11-07\nto 2026-12-06\n").is_none());
         assert!(parse("hello").is_none());
     }
 
@@ -223,7 +233,7 @@ mod tests {
     fn only_a_signed_list_is_read() {
         let sk = SigningKey::from_bytes(&[7u8; 32]);
         let pk = hex(sk.verifying_key().as_bytes());
-        let list = render(20_765, 20_794, &[(2_015_551_234, 3)]);
+        let list = render(20_765, 20_794, 20_795, &[(2_015_551_234, 3)]);
         let sig = hex(&sk.sign(list.as_bytes()).to_bytes());
         assert!(verify_and_parse(&pk, list.as_bytes(), &sig).is_some());
         let tampered = list.replace(" 3", " 9");
