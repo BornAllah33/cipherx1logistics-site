@@ -7,14 +7,14 @@ Suite: stable
 Codename: stable
 Architectures: amd64
 Components: main
-Date: Tue, 08 Dec 2026 15:16:15 UTC
+Date: Tue, 08 Dec 2026 23:21:24 UTC
 SHA256:
- 9f1e07f1ac8352d0c44ad8b975ec48a295f013571046359df18a1c6c6f6eb171 4509 main/binary-amd64/Packages
- 2f0d6f1825197c50573e58159f280ff62c99433a621ce7e47a64d025b83f1c77 2038 main/binary-amd64/Packages.gz
+ dcf861103133db937db5c7799b417e0ced49304fae71c3653219f299cbbc0543 4509 main/binary-amd64/Packages
+ 3f576c51d915ecfb498cc9f171e80e0632fa6c054e868ce83130baf7803e5923 2040 main/binary-amd64/Packages.gz
 -----BEGIN PGP SIGNATURE-----
 
-iHUEARYKAB0WIQRAQUnfzY2FBn3y/OMO5OxIYzw+5wUCaxgfPwAKCRAO5OxIYzw+
-57A1AQCMF5zfe0BOpaGQH788KGvn3h1/6V1z7AL2q5wUrj5nlgEAoCCebolctuuu
-bAvQfp33eSsY+rUMrig3ThNO0XLMRQU=
-=DzIF
+iHUEARYKAB0WIQRAQUnfzY2FBn3y/OMO5OxIYzw+5wUCaxiQ9AAKCRAO5OxIYzw+
+5wESAP9FpnpyfPwt1NtGBc1CzqCYmJSjH36XOrjXVmsoZRrulQEA48QvWyYqqT97
+tbGlcKbmYGlc/P2hsuw7H3e83JcEMQs=
+=j5GZ
 -----END PGP SIGNATURE-----
