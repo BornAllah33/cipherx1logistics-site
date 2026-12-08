@@ -13,18 +13,18 @@ MD5sum: 0fb6983a2298dac15cac0f0216300b9c
 SHA256: e63a9e08109bddd93c8315960efa0c9c7fcae65a95248417ce0b1c3547e752c7
 
 Package: bot-blockk
-Version: 1.0.6+202612080258
+Version: 1.0.7+202612081402
 Architecture: amd64
-Installed-Size: 31662
+Installed-Size: 34344
 Maintainer: King Power Allah <CipherX1Logistics>
 Priority: optional
 Depends: libwebkit2gtk-4.1-0, libgtk-3-0
 Description: Local firewall for AI agents & crypto malware
  Bot Blockk stops AI agents and malware before they do damage: wallet drains, key theft and destructive commands. Every new program and script is checked against crypto-malware rules (wallet stealers, seed-phrase thieves, clipboard swappers) the moment it starts, and a built-in file scanner checks anything you download. Everything runs on your computer; nothing is uploaded. By CipherX1 Logistics.
-Filename: pool/main/bot-blockk_1.0.6+202612080258_amd64.deb
-Size: 9404274
-MD5sum: 33bb49c1294f8c9407bd1a993350fe73
-SHA256: c091815ad404695a0a73c4554f3f08775cd3afb36bcc8135c9c79187e9242ffc
+Filename: pool/main/bot-blockk_1.0.7+202612081402_amd64.deb
+Size: 12074866
+MD5sum: d94e1f70d1e365cdeaedad1024c0177f
+SHA256: f762af577f5fd994a3640b4248c187c9149a5e822e317a576c8ed89d1a22dd0b
 
 Package: keyguardian
 Version: 0.1.0+202612060415
