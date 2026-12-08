@@ -7,14 +7,14 @@ Suite: stable
 Codename: stable
 Architectures: amd64
 Components: main
-Date: Sun, 06 Dec 2026 04:16:35 UTC
+Date: Tue, 08 Dec 2026 02:13:16 UTC
 SHA256:
- c8afb9dce2732287ea96df1012d76555011f7dbb55ccafd8639de55f8ab7da87 4508 main/binary-amd64/Packages
- 2e74e11955a029f60ff4d67de59146ea9f2449a30feb6f28078fb48735f4cb86 2037 main/binary-amd64/Packages.gz
+ c033054e71d231985e60c4f3d1d8e6bca012f61c67a36f7de724e9089a22d1bf 4508 main/binary-amd64/Packages
+ 2fa7fb7ec0658a0b830f7d831e9cf5114724c22033cfeb53f7e6a6b64f1237ac 2040 main/binary-amd64/Packages.gz
 -----BEGIN PGP SIGNATURE-----
 
-iHUEARYKAB0WIQRAQUnfzY2FBn3y/OMO5OxIYzw+5wUCaxThowAKCRAO5OxIYzw+
-577MAP95MUzINIbFDE5zBXVnVq7shvVZqpaJD/2PcqbqIImxegD8CpdJyBSgz4X3
-2h3Yx4xk5PPBFp6WqacofJYv/04zvAE=
-=LZtw
+iHUEARYKAB0WIQRAQUnfzY2FBn3y/OMO5OxIYzw+5wUCaxdnvAAKCRAO5OxIYzw+
+51xrAPwKA3bH4GjL57tditeFlBpvzXk3encWT0WaGlifixT5JgEAx5MAsgufLV0H
+gckzSMZtpvof/BO1wukLZpxHU0R/KgQ=
+=ZHgZ
 -----END PGP SIGNATURE-----
