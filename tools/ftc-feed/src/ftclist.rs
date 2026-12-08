@@ -156,7 +156,8 @@ pub fn unhex<const N: usize>(s: &str) -> Option<[u8; N]> {
         return None;
     }
     let mut out = [0u8; N];
-    for (o, pair) in out.iter_mut().zip(s.chunks_exact(2)) {
+    let (pairs, _) = s.as_chunks::<2>();
+    for (o, pair) in out.iter_mut().zip(pairs) {
         let txt = std::str::from_utf8(pair).ok()?;
         *o = u8::from_str_radix(txt, 16).ok()?;
     }
