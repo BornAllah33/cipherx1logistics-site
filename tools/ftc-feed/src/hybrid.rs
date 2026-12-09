@@ -44,6 +44,22 @@ pub fn hex(bytes: &[u8]) -> String {
     bytes.iter().map(|b| format!("{b:02x}")).collect()
 }
 
+fn hex_digit(c: u8) -> Option<u8> {
+    match c {
+        b'0'..=b'9' => c.checked_sub(b'0'),
+        b'a'..=b'f' => c.checked_sub(b'a').and_then(|v| v.checked_add(10)),
+        b'A'..=b'F' => c.checked_sub(b'A').and_then(|v| v.checked_add(10)),
+        _ => None,
+    }
+}
+
+/// Two hex characters → one byte. The byte-level core of `unhex`.
+pub fn hex_pair(hi: u8, lo: u8) -> Option<u8> {
+    let h = hex_digit(hi)?;
+    let l = hex_digit(lo)?;
+    h.checked_mul(16)?.checked_add(l)
+}
+
 /// Exact-length hex decode; anything else → None.
 pub fn unhex(s: &str, len: usize) -> Option<Vec<u8>> {
     let s = s.trim().as_bytes();
@@ -54,10 +70,7 @@ pub fn unhex(s: &str, len: usize) -> Option<Vec<u8>> {
     if !rest.is_empty() {
         return None;
     }
-    pairs
-        .iter()
-        .map(|p| u8::from_str_radix(std::str::from_utf8(p).ok()?, 16).ok())
-        .collect()
+    pairs.iter().map(|[h, l]| hex_pair(*h, *l)).collect()
 }
 
 /// Ed25519 signs CONTEXT ‖ message (domain separation).
@@ -219,19 +232,30 @@ mod tests {
 
 #[cfg(kani)]
 mod proofs {
-    use super::unhex;
+    use super::hex_pair;
 
-    /// For every 8-character input: unhex never panics, and whatever it
-    /// returns is exactly the requested length.
+    /// For every pair of bytes: hex_pair never panics, accepts exactly the
+    /// hex digits 0-9 a-f A-F, and returns their value 16·high + low.
     #[kani::proof]
-    #[kani::unwind(10)]
-    fn unhex_is_exact_length() {
-        let b: [u8; 8] = kani::any();
-        kani::assume(b.iter().all(u8::is_ascii));
-        if let Ok(s) = std::str::from_utf8(&b) {
-            if let Some(v) = unhex(s, 4) {
-                assert!(v.len() == 4);
+    fn hex_pair_is_exact() {
+        let hi: u8 = kani::any();
+        let lo: u8 = kani::any();
+        let val = |c: u8| -> Option<u32> {
+            if c.is_ascii_digit() {
+                Some(u32::from(c - b'0'))
+            } else if (b'a'..=b'f').contains(&c) {
+                Some(u32::from(c - b'a') + 10)
+            } else if (b'A'..=b'F').contains(&c) {
+                Some(u32::from(c - b'A') + 10)
+            } else {
+                None
             }
+        };
+        match (val(hi), val(lo), hex_pair(hi, lo)) {
+            (Some(h), Some(l), Some(b)) => assert!(u32::from(b) == h * 16 + l),
+            (Some(_), Some(_), None) => panic!("valid hex refused"),
+            (_, _, Some(_)) => panic!("non-hex accepted"),
+            _ => {}
         }
     }
 }

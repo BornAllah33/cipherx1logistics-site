@@ -45,18 +45,18 @@ MD5sum: 7aa79715e99dadfa460290e6a9ad5250
 SHA256: ac6b34fdb38ef28b525aa5ec70a8ba0e498a1631345126b5e7497eef3f99418c
 
 Package: pay-shield
-Version: 1.0.8+202612082309
+Version: 1.0.9+202612090129
 Architecture: amd64
-Installed-Size: 10352
+Installed-Size: 10404
 Maintainer: King Power Allah <CipherX1Logistics>
 Priority: optional
 Depends: libwebkit2gtk-4.1-0, libgtk-3-0
 Description: PayShield — The Clear Check for Every Invoice
  (none)
-Filename: pool/main/pay-shield_1.0.8+202612082309_amd64.deb
-Size: 3486138
-MD5sum: b1a410200ae9b69c6bded89b79d99082
-SHA256: 15d340b23a842dc192ac8efa6b862f97454a7fe93de7875c6451813bcf2369b3
+Filename: pool/main/pay-shield_1.0.9+202612090129_amd64.deb
+Size: 3503588
+MD5sum: fbd2274e5d1efb5cf6d7e27f6389bc72
+SHA256: 4201dffe39ea04dc8ee5650c2d7474627b93615bc400c9effce60833fed37760
 
 Package: rugalert
 Version: 0.1.0+202612060121
