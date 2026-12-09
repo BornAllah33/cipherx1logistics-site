@@ -8,6 +8,7 @@
 //! only reads a list that signature checks out on.
 //!
 //!   ftc-feed keygen                     new signing key: secret → stdout, public → stderr
+//!   ftc-feed keygen-hybrid              new hybrid (Ed25519 + ML-DSA-65) key, same way
 //!   ftc-feed fetch <days-dir> [budget]  fetch missing/unsettled days (≤ budget requests)
 //!   ftc-feed build <days-dir> <list> <sig>
 //!
@@ -22,6 +23,9 @@
 // Shared word for word with PayShield; the app uses the reading half.
 #[allow(dead_code)]
 mod ftclist;
+// Shared word for word with PayShield; the app uses the verifying half.
+#[allow(dead_code)]
+mod hybrid;
 
 use ed25519_dalek::{Signer, SigningKey};
 use ftclist::{fmt_date, hex, parse_date, render, ten_digits, unhex, WINDOW_DAYS};
@@ -258,6 +262,21 @@ fn cmd_build(dir: &Path, list: &Path, sig: &Path) -> Result<(), String> {
     let s = sk.sign(text.as_bytes());
     std::fs::write(list, &text).map_err(|e| e.to_string())?;
     std::fs::write(sig, format!("{}\n", hex(&s.to_bytes()))).map_err(|e| e.to_string())?;
+    // CipherX1 hybrid signature (Ed25519 + ML-DSA-65), next to the list.
+    if let Ok(mut hk) = std::env::var("FTC_HYBRID_KEY") {
+        let secret = hybrid::unhex(&hk, 64).and_then(|v| <[u8; 64]>::try_from(v).ok());
+        hk.zeroize();
+        let mut secret = secret.ok_or("FTC_HYBRID_KEY is not 128 hex characters")?;
+        let hs = hybrid::sign(&secret, text.as_bytes());
+        let (he, hm) = hybrid::public_keys(&secret);
+        secret.zeroize();
+        let hs = hs?;
+        if !hybrid::verify(&he, &hm, text.as_bytes(), &hs) {
+            return Err("hybrid signature did not verify".into());
+        }
+        std::fs::write(sig.with_extension("hsig"), hs).map_err(|e| e.to_string())?;
+        println!("hybrid signed (ed25519 {}…, mldsa65 {}…)", he.get(..12).unwrap_or(""), hm.get(..12).unwrap_or(""));
+    }
     println!("list {} to {}: {} numbers, {} bytes", fmt_date(from), fmt_date(to), rows.len(), text.len());
     println!("public key {}", hex(sk.verifying_key().as_bytes()));
     Ok(())
@@ -275,14 +294,28 @@ fn cmd_keygen() -> Result<(), String> {
     Ok(())
 }
 
+fn cmd_keygen_hybrid() -> Result<(), String> {
+    let mut secret = [0u8; 64];
+    getrandom::getrandom(&mut secret).map_err(|_| "no system randomness")?;
+    let (e, m) = hybrid::public_keys(&secret);
+    let mut h = hex(&secret);
+    secret.zeroize();
+    println!("{h}");
+    h.zeroize();
+    eprintln!("hybrid ed25519 {e}");
+    eprintln!("hybrid mldsa65 {m}");
+    Ok(())
+}
+
 fn main() -> ExitCode {
     let args: Vec<String> = std::env::args().skip(1).collect();
     let r = match args.iter().map(String::as_str).collect::<Vec<_>>().as_slice() {
         ["keygen"] => cmd_keygen(),
+        ["keygen-hybrid"] => cmd_keygen_hybrid(),
         ["fetch", dir] => cmd_fetch(Path::new(dir), 450),
         ["fetch", dir, b] => b.parse().map_err(|_| "budget must be a number".to_string()).and_then(|b| cmd_fetch(Path::new(dir), b)),
         ["build", dir, list, sig] => cmd_build(Path::new(dir), Path::new(list), Path::new(sig)),
-        _ => Err("usage: ftc-feed keygen | fetch <days-dir> [budget] | build <days-dir> <list> <sig>".into()),
+        _ => Err("usage: ftc-feed keygen | keygen-hybrid | fetch <days-dir> [budget] | build <days-dir> <list> <sig>".into()),
     };
     match r {
         Ok(()) => ExitCode::SUCCESS,
