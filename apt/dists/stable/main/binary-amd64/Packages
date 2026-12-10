@@ -27,7 +27,7 @@ MD5sum: 9073795839a689705135e187a6011b29
 SHA256: 91971fe34b1028b384c42e2cf57bc4839ba578e3e0a0de4af0fd02744cc7abd8
 
 Package: keyguardian
-Version: 0.1.0+202612060415
+Version: 0.1.0+202612101845
 Section: utils
 Priority: optional
 Architecture: amd64
@@ -39,10 +39,10 @@ Description: KeyGuardian - runtime key-rotation guard for XPR Network L1
  unauthorized change appears. With Guardian, one tap on your YubiKey signs an
  emergency rotation that moves the account to your backup key. Non-custodial:
  it never holds your keys or moves funds. Opens the local cockpit in your browser.
-Filename: pool/main/keyguardian_0.1.0+202612060415_amd64.deb
-Size: 1133682
-MD5sum: 7aa79715e99dadfa460290e6a9ad5250
-SHA256: ac6b34fdb38ef28b525aa5ec70a8ba0e498a1631345126b5e7497eef3f99418c
+Filename: pool/main/keyguardian_0.1.0+202612101845_amd64.deb
+Size: 1147244
+MD5sum: c340e01f3ee30025086e485691144536
+SHA256: 9cd165beac0cc4460a7bf02a6f8a295a5bcc4d9b7de7cd58691b996b930de4b6
 
 Package: pay-shield
 Version: 1.0.10+202612091640
