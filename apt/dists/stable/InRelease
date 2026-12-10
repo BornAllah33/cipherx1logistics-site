@@ -7,14 +7,14 @@ Suite: stable
 Codename: stable
 Architectures: amd64
 Components: main
-Date: Wed, 09 Dec 2026 16:40:59 UTC
+Date: Thu, 10 Dec 2026 16:17:56 UTC
 SHA256:
- 74a8c5cecb2c983f1f7412ba2b17cc6ef18fb766e7d6fe3ec34ca947e84efad1 4511 main/binary-amd64/Packages
- 3ee6f86506232848f52eb1a37576df117162ec85f2190747f5e93807537dcad8 2040 main/binary-amd64/Packages.gz
+ 07646eade39de0b7c5b8bfeaab789fd3a12218a057f1ab5708d162edff937f19 4511 main/binary-amd64/Packages
+ c5983137b93e41249e446334ac6816937ca5f178826c16d08000a8a24a9f54a6 2043 main/binary-amd64/Packages.gz
 -----BEGIN PGP SIGNATURE-----
 
-iHUEARYKAB0WIQRAQUnfzY2FBn3y/OMO5OxIYzw+5wUCaxmEmwAKCRAO5OxIYzw+
-5+2DAP9B8m2kpnKanR8EBEY4ya5obi7+LbNaBQyNteqrrIGCuwEAmpBsd+YuJ1dx
-W0lm4eOK3EbOFnq2l1Fg8ntlXDPBMQE=
-=40nv
+iHUEARYKAB0WIQRAQUnfzY2FBn3y/OMO5OxIYzw+5wUCaxrQtAAKCRAO5OxIYzw+
+5xaGAQCBQLeRrKz7PGvv8aOuWaZzPnNG7OpDPRzaLqPFCz4ElwD/T5Xp8SmRGibH
+j+m+gxPEU7a1PCxOC5EwoRANtjk0PQ8=
+=qBWj
 -----END PGP SIGNATURE-----
