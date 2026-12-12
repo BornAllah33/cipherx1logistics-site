@@ -87,11 +87,14 @@ const XPR   = { contract: 'eosio.token', symbol: 'XPR', precision: 4 };
 const METAL = { contract: 'xtokens',     symbol: 'METAL', precision: 8 };
 const XMD   = { contract: 'xmd.token',   symbol: 'XMD',   precision: 6 }; // Metal Dollar, USD-pegged
 const XUSDC = { contract: 'xtokens',     symbol: 'XUSDC', precision: 6 }; // USD Coin, USD-pegged
+const XBTC  = { contract: 'xtokens',     symbol: 'XBTC',  precision: 8 }; // Bitcoin in WebAuth — read from XPR chain
+const XXRP  = { contract: 'xtokens',     symbol: 'XXRP',  precision: 6 }; // XRP in WebAuth — read from XPR chain
 
 // Live XPR/USD, with a safe fallback if the feed is unreachable.
 let xprUsd = 0.0025;
+const coinUsd = { XBTC:0, XXRP:0 }; // live only — never a guessed fallback
 const PRICE_FEEDS = [
-  'https://api.coingecko.com/api/v3/simple/price?ids=xpr-network&vs_currencies=usd',
+  'https://api.coingecko.com/api/v3/simple/price?ids=xpr-network,bitcoin,ripple&vs_currencies=usd',
 ];
 async function loadRate() {
   for (const url of PRICE_FEEDS) {
@@ -99,6 +102,9 @@ async function loadRate() {
       const r = await fetch(url, { cache:'no-store' });
       const j = await r.json();
       const v = j?.['xpr-network']?.usd;
+      const b = j?.bitcoin?.usd, x = j?.ripple?.usd;
+      if (b > 0) coinUsd.XBTC = b;
+      if (x > 0) coinUsd.XXRP = x;
       if (v && v > 0) { xprUsd = v; break; }
     } catch (_) {}
   }
@@ -149,11 +155,15 @@ function renderTiers() {
          <button class="pay" data-k="xpr">Pay $${t.usd} in XPR</button>
          <button class="pay alt" data-k="xmd">Pay $${t.usd} in Metal Dollar</button>
          <button class="pay alt" data-k="xusdc">Pay $${t.usd} in USDC</button>
+         <button class="pay alt" data-k="xbtc">Pay $${t.usd} in Bitcoin</button>
+         <button class="pay alt" data-k="xxrp">Pay $${t.usd} in XRP</button>
          ${metalBtn}
        </div>`;
     row.querySelector('[data-k="xpr"]').onclick = () => pay(t, XPR, xprFor(t.usd));
     row.querySelector('[data-k="xmd"]').onclick = () => pay(t, XMD, t.usd);
     row.querySelector('[data-k="xusdc"]').onclick = () => pay(t, XUSDC, t.usd);
+    row.querySelector('[data-k="xbtc"]').onclick = () => coinUsd.XBTC > 0 ? pay(t, XBTC, t.usd / coinUsd.XBTC) : setStatus('Live Bitcoin/XRP price unavailable right now — try again in a minute, or pay with another token.', 'err');
+    row.querySelector('[data-k="xxrp"]').onclick = () => coinUsd.XXRP > 0 ? pay(t, XXRP, t.usd / coinUsd.XXRP) : setStatus('Live Bitcoin/XRP price unavailable right now — try again in a minute, or pay with another token.', 'err');
     const mb = row.querySelector('[data-k="metal"]');
     if (mb) mb.onclick = () => pay(t, METAL, t.metal);
     tiersEl.appendChild(row);

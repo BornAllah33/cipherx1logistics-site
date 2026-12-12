@@ -7,14 +7,14 @@ Suite: stable
 Codename: stable
 Architectures: amd64
 Components: main
-Date: Thu, 10 Dec 2026 18:50:25 UTC
+Date: Sat, 12 Dec 2026 17:44:54 UTC
 SHA256:
- de87a9029ffa4dee294ba6ec57965f6f00846b3d0251f7d8f1d6ad9b81eb7461 4511 main/binary-amd64/Packages
- 89517bbb71cdd732e87d92b3c633a751c75666e87d65e990902ba5f178e22e2f 2044 main/binary-amd64/Packages.gz
+ 998f7ccdb2d2ce1587ac9beb141360035e599cda61bef16cd4d62c065de7d53e 4511 main/binary-amd64/Packages
+ 2aca4ee6dfee325163fd9a79b462e36e12e58393ae81809a291022767e035281 2041 main/binary-amd64/Packages.gz
 -----BEGIN PGP SIGNATURE-----
 
-iHUEARYKAB0WIQRAQUnfzY2FBn3y/OMO5OxIYzw+5wUCaxr0cgAKCRAO5OxIYzw+
-54hUAQDoM8WH9reNF/8TPdSJxoh0WmE9WE+PXoP+VG+tvWhS5gEApvgTuSaqTSSS
-GsfVpRphYyG6BedTLvhdseK9d6AxcwI=
-=F7Tl
+iHUEARYKAB0WIQRAQUnfzY2FBn3y/OMO5OxIYzw+5wUCax2IFgAKCRAO5OxIYzw+
+50B+AQDsIzkrlmljR8sxhAX/q6KY8wGd+4JqUJfZdmQUTJwV5wEAn6GU6pVbxJQ3
+6ZZj3bZZlAohimCbID9cmad7npBN4go=
+=wfpL
 -----END PGP SIGNATURE-----

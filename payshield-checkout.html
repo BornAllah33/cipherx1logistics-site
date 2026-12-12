@@ -39,6 +39,7 @@
   <div class="methods">
     <span class="m">💳 Card / debit / credit (one-time, for the term you pick)</span>
     <span class="m">◆ XPR via WebAuth (converted at checkout)</span>
+    <span class="m">₿ Bitcoin (XBTC) &amp; XRP (XXRP) via WebAuth (converted at checkout)</span>
   </div>
 
   <div class="card">
@@ -47,12 +48,16 @@
         <button class="pay" data-usd="4" data-id="plus" data-tok="XPR">XPR</button>
         <button class="pay" data-usd="4" data-id="plus" data-tok="XMD">Metal $</button>
         <button class="pay" data-usd="4" data-id="plus" data-tok="XUSDC">USDC</button>
+        <button class="pay" data-usd="4" data-id="plus" data-tok="XBTC">Bitcoin</button>
+        <button class="pay" data-usd="4" data-id="plus" data-tok="XXRP">XRP</button>
       </div></div>
     <div class="tier"><div class="t"><b>PayShield Pro</b><span>Small business &amp; developer SDK · monthly · $17/mo</span></div>
       <div style="display:flex;gap:6px;flex-wrap:wrap">
         <button class="pay" data-usd="17" data-id="pro" data-tok="XPR">XPR</button>
         <button class="pay" data-usd="17" data-id="pro" data-tok="XMD">Metal $</button>
         <button class="pay" data-usd="17" data-id="pro" data-tok="XUSDC">USDC</button>
+        <button class="pay" data-usd="17" data-id="pro" data-tok="XBTC">Bitcoin</button>
+        <button class="pay" data-usd="17" data-id="pro" data-tok="XXRP">XRP</button>
       </div></div>
 
     <div style="font-size:12px;line-height:1.5;color:#ffd60a;border:1px solid #5a4a00;border-radius:10px;padding:8px 10px;margin:0 0 12px">🛡️ <b>Scam warning:</b> CipherX1 never sends you tokens, airdrops or "claim" links, and never asks for your private key or 12 words. Only pay from this page, only to <b>yacubai</b>. If a tiny transfer shows up in your wallet with a link or a lookalike name, ignore it — that's how drain scams start.</div>
@@ -83,14 +88,16 @@ const CONFIG = {
 };
 const statusEl=document.getElementById('status'), meEl=document.getElementById('me');
 const setStatus=(m,k='')=>{statusEl.textContent=m;statusEl.className='status '+k;};
-const TOKENS={XPR:{contract:'eosio.token',symbol:'XPR',precision:4},XMD:{contract:'xmd.token',symbol:'XMD',precision:6},XUSDC:{contract:'xtokens',symbol:'XUSDC',precision:6}};
+const TOKENS={XPR:{contract:'eosio.token',symbol:'XPR',precision:4},XMD:{contract:'xmd.token',symbol:'XMD',precision:6},XUSDC:{contract:'xtokens',symbol:'XUSDC',precision:6},XBTC:{contract:'xtokens',symbol:'XBTC',precision:8},XXRP:{contract:'xtokens',symbol:'XXRP',precision:6}};
 let xprUsd=0.0025, session=null;
-async function loadRate(){ try{const r=await fetch('https://api.coingecko.com/api/v3/simple/price?ids=xpr-network&vs_currencies=usd',{cache:'no-store'});const j=await r.json();const v=j?.['xpr-network']?.usd;if(v>0)xprUsd=v;}catch(_){} }
+const coinUsd={XBTC:0,XXRP:0}; // live only — never a guessed fallback
+async function loadRate(){ try{const r=await fetch('https://api.coingecko.com/api/v3/simple/price?ids=xpr-network,bitcoin,ripple&vs_currencies=usd',{cache:'no-store'});const j=await r.json();const v=j?.['xpr-network']?.usd;if(v>0)xprUsd=v;const b=j?.bitcoin?.usd,x=j?.ripple?.usd;if(b>0)coinUsd.XBTC=b;if(x>0)coinUsd.XXRP=x;}catch(_){} }
 const fmtT=(a,t)=>`${Number(a).toFixed(t.precision)} ${t.symbol}`;
 async function pay(usd, tierId, tokKey){
   if(!session){ setStatus('Connect your WebAuth wallet first.','err'); return; }
   const t=TOKENS[tokKey];
-  const amount=(tokKey==='XPR')? usd/xprUsd : usd;
+  if((tokKey in coinUsd)&&!(coinUsd[tokKey]>0)){ setStatus('Live Bitcoin/XRP price unavailable right now — try again in a minute, or pay with another token.','err'); return; }
+  const amount=(tokKey==='XPR')? usd/xprUsd : (tokKey in coinUsd)? usd/coinUsd[tokKey] : usd;
   const actor=session.auth.actor.toString(), perm=session.auth.permission.toString();
   const quantity=fmtT(amount,t);
   const code=(document.getElementById('actcode').value||'').replace(/[^0-9a-fA-F]/g,'').toLowerCase(); if(code.length!==16){ setStatus('Paste the activation code from the app first — open the app, it is shown next to Activate.','err'); return; }

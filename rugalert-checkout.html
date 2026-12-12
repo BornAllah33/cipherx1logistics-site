@@ -55,6 +55,8 @@
         <button type="button" data-tok="XMD" class="tokbtn" style="flex:1;min-width:90px;padding:10px;border-radius:10px;border:1px solid #2f2a48;background:#000;color:#fff;cursor:pointer;font-weight:600">Metal Dollar</button>
         <button type="button" data-tok="XUSDC" class="tokbtn" style="flex:1;min-width:90px;padding:10px;border-radius:10px;border:1px solid #2f2a48;background:#000;color:#fff;cursor:pointer;font-weight:600">USDC</button>
         <button type="button" data-tok="XPR" class="tokbtn" style="flex:1;min-width:90px;padding:10px;border-radius:10px;border:1px solid #2f2a48;background:#000;color:#fff;cursor:pointer;font-weight:600">XPR</button>
+        <button type="button" data-tok="XBTC" class="tokbtn" style="flex:1;min-width:90px;padding:10px;border-radius:10px;border:1px solid #2f2a48;background:#000;color:#fff;cursor:pointer;font-weight:600">Bitcoin</button>
+        <button type="button" data-tok="XXRP" class="tokbtn" style="flex:1;min-width:90px;padding:10px;border-radius:10px;border:1px solid #2f2a48;background:#000;color:#fff;cursor:pointer;font-weight:600">XRP</button>
       </div>
     </div>
 
@@ -95,6 +97,8 @@ const TOKENS = {
   XPR:   { contract:'eosio.token', symbol:'XPR',   precision:4 },
   XMD:   { contract:'xmd.token',   symbol:'XMD',   precision:6 }, // Metal Dollar, USD-pegged
   XUSDC: { contract:'xtokens',     symbol:'XUSDC', precision:6 }, // USD Coin, USD-pegged
+  XBTC:  { contract:'xtokens',     symbol:'XBTC',  precision:8 }, // Bitcoin in WebAuth — read from XPR chain
+  XXRP:  { contract:'xtokens',     symbol:'XXRP',  precision:6 }, // XRP in WebAuth — read from XPR chain
 };
 const XPR = TOKENS.XPR;
 let payTok = 'XMD'; // default: stablecoin, no volatility
@@ -102,10 +106,11 @@ const PRO_USD = 4;      // USD-pegged monthly — appreciation-proof
 const FOUNDER_XPR = 280; // fixed one-time founder price (first 8 → lifetime Pro)
 
 let xprUsd = 0.0025;
+const coinUsd = { XBTC:0, XXRP:0 }; // live only — never a guessed fallback
 async function loadRate(){
   try{
-    const r = await fetch('https://api.coingecko.com/api/v3/simple/price?ids=xpr-network&vs_currencies=usd',{cache:'no-store'});
-    const j = await r.json(); const v = j?.['xpr-network']?.usd; if(v>0) xprUsd=v;
+    const r = await fetch('https://api.coingecko.com/api/v3/simple/price?ids=xpr-network,bitcoin,ripple&vs_currencies=usd',{cache:'no-store'});
+    const j = await r.json(); const v = j?.['xpr-network']?.usd; if(v>0) xprUsd=v; const b=j?.bitcoin?.usd, x=j?.ripple?.usd; if(b>0) coinUsd.XBTC=b; if(x>0) coinUsd.XXRP=x;
   }catch(_){}
   document.getElementById('rate').innerHTML = `Live rate: <b>1 XPR ≈ $${xprUsd.toFixed(5)}</b> — your wallet is charged the exact USD value in XPR.`;
   document.getElementById('pro-xpr').textContent = `≈ ${proXpr().toFixed(XPR.precision)} XPR / mo`;
@@ -113,6 +118,8 @@ async function loadRate(){
   if(typeof updateProBtn==='function') updateProBtn();
 }
 function proXpr(){ return PRO_USD / xprUsd; }
+// Pro amount in the chosen token: stablecoins 1:1, XPR / Bitcoin / XRP at the live rate (0 = no live price yet).
+function proAmount(){ if(payTok==='XPR') return proXpr(); if(payTok in coinUsd) return coinUsd[payTok]>0 ? PRO_USD/coinUsd[payTok] : 0; return PRO_USD; }
 
 import { ConnectWallet } from 'https://cdn.jsdelivr.net/npm/@proton/web-sdk@4.2.16/+esm';
 const statusEl=document.getElementById('status'), meEl=document.getElementById('me');
@@ -153,14 +160,15 @@ async function sendTransfer(t, amount, planId){
 // Pro ($4 USD): stablecoins 1:1, XPR at live rate
 function payPro(){
   const t=TOKENS[payTok];
-  const amount=(payTok==='XPR')?proXpr():PRO_USD;
+  const amount=proAmount();
+  if(!(amount>0)){ setStatus('Live Bitcoin/XRP price unavailable right now — try again in a minute, or pay with another token.','err'); return; }
   return sendTransfer(t, amount, 'pro');
 }
 function updateProBtn(){
   const t=TOKENS[payTok];
-  const amount=(payTok==='XPR')?proXpr():PRO_USD;
+  const amount=proAmount();
   const b=document.getElementById('pay-pro');
-  if(b) b.textContent=`Pay ${fmtT(amount,t)}`;
+  if(b) b.textContent= amount>0 ? `Pay ${fmtT(amount,t)}` : `Pay $${PRO_USD} in ${t.symbol} (loading price…)`;
 }
 function selTok(tok){
   payTok=tok;
