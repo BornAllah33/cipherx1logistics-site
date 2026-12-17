@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free XPR Account Key Check | CipherX1 KeyGuardian</title>
+<meta name="description" content="Free check: enter any XPR Network account name and see who controls its keys, which keys are classic or hardware-backed, and when its permissions last changed. Reads public chain data only.">
+<link rel="icon" href="icon.png">
+<style>
+  :root{
+    --spec:linear-gradient(115deg,#e60000 0%,#ff7a00 14%,#ffd500 28%,#00b140 44%,#00a7b5 58%,#0b3fd6 72%,#3a1bb0 84%,#6e0a0a 100%);
+    --bg:#000;--card:#0b0d11;--line:#1c2028;--ink:#f5f7fa;--dim:#8b93a1;--gold:#ffd60a;--ok:#30d158;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:#000;color:var(--ink);font-family:'Inter','Segoe UI',system-ui,-apple-system,sans-serif;line-height:1.55;overflow-x:hidden}
+  body::before{content:"";position:fixed;top:0;left:0;right:0;height:3px;background:var(--spec);z-index:10}
+  .wrap{max-width:1040px;margin:0 auto;padding:0 18px}
+  header{text-align:center;padding:60px 18px 30px}
+  .logo{width:124px;height:124px;border-radius:29px;display:block;margin:0 auto 20px;box-shadow:0 20px 60px rgba(0,0,0,.6)}
+  h1{font-size:34px;font-weight:900;letter-spacing:-.6px}
+  .brand{background:var(--spec);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+  .tagl{color:var(--dim);font-size:13px;letter-spacing:2px;text-transform:uppercase;margin-top:8px}
+  .lead{max-width:700px;margin:18px auto 0;color:#c9cdd6;font-size:17px}
+  .badges{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:22px}
+  .badge{border:1px solid var(--line);border-radius:999px;padding:8px 15px;font-size:13px;color:#cdd2db;background:#0a0c10}
+  .badge b{color:var(--gold)}
+  .pay{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:14px;color:var(--dim);font-size:13px;align-items:center}
+  .pay span{border:1px solid var(--line);border-radius:8px;padding:6px 12px;background:#0a0c10;color:#dfe3ea}
+  .band{height:5px;border-radius:3px;background:var(--spec);max-width:1004px;margin:30px auto 0}
+  .sec{padding:40px 0 10px}
+  .sec h2{font-size:14px;letter-spacing:2px;text-transform:uppercase;color:#cfd4de;text-align:center;margin-bottom:10px}
+  .sec .sh{max-width:720px;margin:0 auto 24px;text-align:center;color:#c2c7d0;font-size:15.5px}
+  .plain{max-width:760px;margin:16px auto 0;font-size:25px;font-weight:900;line-height:1.25;color:#fff}
+  .avail{display:inline-block;margin-top:14px;border:1px solid var(--gold);color:#fff;border-radius:999px;padding:8px 16px;font-size:14px;background:#0a0c10}
+  .avail b{color:var(--gold)}
+  .lane{font-size:22px;font-weight:900;text-align:center;margin:4px 0 14px;line-height:1.3}
+  .lane span{background:var(--spec);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+  .need{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px}
+  @media(max-width:700px){.need{grid-template-columns:1fr}}
+  .need a{display:flex;justify-content:space-between;gap:10px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;color:#dfe3ea;text-decoration:none;font-size:14.5px}
+  .need a:hover{border-color:var(--gold)}
+  .need a b{color:var(--gold);white-space:nowrap}
+  .price{margin-top:12px;font-size:13px;font-weight:700;color:var(--gold)}
+  .faq details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-top:10px}
+  .faq summary{cursor:pointer;font-weight:800;color:#fff;font-size:15px}
+  .faq details p{color:#c9cdd6;font-size:14.5px;margin-top:8px}
+  /* mission */
+  .mission{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:30px 26px;position:relative;overflow:hidden;margin-top:8px}
+  .mission::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:var(--spec)}
+  .mission p{color:#dfe3ea;font-size:16px;max-width:820px}
+  .mission p + p{margin-top:12px}
+  .mission b{color:#fff}
+  /* principles */
+  .grid4{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:8px}
+  @media(max-width:700px){.grid4{grid-template-columns:1fr}}
+  .pr{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px}
+  .pr h3{font-size:16px;font-weight:800;color:#fff}
+  .pr h3 span{color:var(--gold);margin-right:8px}
+  .pr p{color:#c2c7d0;font-size:14px;margin-top:6px}
+  /* products */
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  @media(max-width:760px){.grid{grid-template-columns:1fr}}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;position:relative;overflow:hidden;display:flex;flex-direction:column}
+  .card::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:var(--spec)}
+  .card .nm{font-size:21px;font-weight:800}
+  .card .sub{color:var(--dim);font-size:13px;margin-top:2px}
+  .card p{color:#dfe3ea;font-size:14.5px;margin-top:12px;flex:1}
+  .card .cta{margin-top:18px;display:inline-block;text-align:center;padding:12px;border-radius:999px;font-weight:700;color:#fff;background:var(--spec);text-decoration:none;text-shadow:0 1px 2px rgba(0,0,0,.5)}
+  /* who */
+  .chips{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+  .chip{border:1px solid var(--line);border-radius:999px;padding:9px 16px;font-size:14px;color:#dfe3ea;background:#0a0c10}
+  .chip b{color:var(--gold)}
+  .tiny{font-size:12px;color:#6f7684;margin-top:12px;text-align:center}
+  /* close */
+  .close{text-align:center;padding:44px 18px 10px}
+  .close h2{font-size:24px;font-weight:900}
+  .close p{color:#c2c7d0;margin-top:10px;max-width:620px;margin-left:auto;margin-right:auto}
+  footer{text-align:center;padding:40px 18px 54px;color:#6f7684;font-size:13px;margin-top:34px;border-top:1px solid var(--line)}
+  footer .mark{color:var(--gold);font-weight:700}
+  footer a{color:#9ac2ff;text-decoration:none}
+
+  .art{max-width:760px;margin:0 auto}
+  .art p{color:#c9cdd6;font-size:16px;margin:0 0 12px}
+  form{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0 6px}
+  label.sr{position:absolute;left:-9999px}
+  input#acct{flex:1 1 220px;min-height:48px;padding:0 14px;border-radius:12px;border:1px solid #2a2f3a;background:#0b0d11;color:#f5f7fa;font-size:17px}
+  input#acct:focus{outline:2px solid #ffd60a;outline-offset:1px}
+  button#go{min-height:48px;padding:0 20px;border-radius:12px;border:0;background:#ffd60a;color:#000;font-weight:800;font-size:16px;cursor:pointer}
+  button#go:disabled{opacity:.6;cursor:wait}
+  #msg{min-height:22px;color:#ffd60a;font-size:15px}
+  .privacy{border:1px solid #1c2028;border-radius:14px;padding:14px 16px;background:#0b0d11;color:#c9cdd6;font-size:14.5px;margin:14px 0}
+  .privacy b{color:#fff}
+  #result{margin-top:18px}
+  .rh{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+  .rh h2{margin:0;font-size:26px;color:#fff;text-transform:none;letter-spacing:0} .rh a{color:#7cc4ff;font-size:14px}
+  .sum{color:#8b93a1 !important;font-size:14px !important}
+  .f{border:1px solid #1c2028;border-radius:12px;padding:12px 14px;margin:10px 0;background:#0b0d11}
+  .f .ft{display:flex;gap:10px;align-items:center;font-weight:700;color:#fff;font-size:16px}
+  .f p{margin:6px 0 0 !important;font-size:14.5px !important}
+  .tag{font-size:11px;letter-spacing:1px;font-weight:800;padding:3px 7px;border-radius:6px;flex:none}
+  .flag .tag{background:#ff7a00;color:#000} .note .tag{background:#4f7dff;color:#fff} .good .tag{background:#30d158;color:#000}
+  .flag{border-color:#5a3410}
+  details.keys{margin:14px 0;color:#c9cdd6} details.keys summary{cursor:pointer;color:#ffd60a;min-height:44px;display:flex;align-items:center}
+  .perm{margin:8px 0 12px} .perm b{display:block;color:#fff;margin-bottom:4px}
+  .perm code{display:block;font-size:12.5px;color:#c9cdd6;word-break:break-all;margin:3px 0}
+  .cta{border:1px solid #ffd60a;border-radius:14px;padding:16px;margin-top:16px}
+  .btn{display:inline-flex;align-items:center;min-height:44px;margin-top:6px;padding:0 16px;border-radius:10px;background:#ffd60a;color:#000;font-weight:800;text-decoration:none}
+  .lim{color:#8b93a1 !important;font-size:13.5px !important;margin-top:18px !important}
+</style>
+<!-- search engines: CipherX1 -->
+<link rel="canonical" href="https://cipherx1logistics.com/xpr-key-check.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="CipherX1 Logistics">
+<meta property="og:title" content="Free XPR Account Key Check | CipherX1 KeyGuardian">
+<meta property="og:description" content="Free check: enter any XPR Network account name and see who controls its keys, which keys are classic or hardware-backed, and when its permissions last changed. Reads public chain data only.">
+<meta property="og:url" content="https://cipherx1logistics.com/xpr-key-check.html">
+<meta property="og:image" content="https://cipherx1logistics.com/icon.png">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:site" content="@cipherx1llc">
+<meta name="twitter:title" content="Free XPR Account Key Check | CipherX1 KeyGuardian">
+<meta name="twitter:description" content="Free check: enter any XPR Network account name and see who controls its keys, which keys are classic or hardware-backed, and when its permissions last changed. Reads public chain data only.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "XPR Account Key Check", "url": "https://cipherx1logistics.com/xpr-key-check.html", "applicationCategory": "SecurityApplication", "operatingSystem": "Any (web browser)", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Free check: enter any XPR Network account name and see who controls its keys, which keys are classic or hardware-backed, and when its permissions last changed. Reads public chain data only.", "publisher": {"@type": "Organization", "name": "CipherX1 Logistics LLC", "url": "https://cipherx1logistics.com/", "logo": "https://cipherx1logistics.com/icon.png"}}</script>
+</head>
+<body>
+<header>
+  <a href="index.html"><img class="logo" src="icon.png" alt="CipherX1 Logistics"></a>
+  <div class="tagl">CipherX1 KeyGuardian™ · free tool</div>
+  <h1 style="margin-top:10px"><span class="brand">Who controls your XPR keys?</span></h1>
+  <p class="lead">Enter any XPR Network account name. In seconds you'll see who can sign for it, which keys are hardware-backed or classic, and when its permissions last changed.</p>
+</header>
+<div class="band"></div>
+<div class="wrap">
+<section class="sec art">
+  <form id="form" autocomplete="off">
+    <label class="sr" for="acct">XPR account name</label>
+    <input id="acct" name="acct" inputmode="text" autocapitalize="none" spellcheck="false" maxlength="12" placeholder="your account name, e.g. cipherx1llc" required>
+    <button id="go" type="submit">Check my account</button>
+  </form>
+  <div id="msg" role="status" aria-live="polite"></div>
+  <div class="privacy"><b>Account name only.</b> Never type your private key or your 12 words here or anywhere else. This page will never ask for them. Your browser reads the public XPR Network API directly (proton.eosusa.io): nothing is sent to CipherX1 and nothing is stored.</div>
+  <div id="result" hidden></div>
+  <p class="lim">What this check can and can't see: it reads public, on-chain account data only. It can't see where your keys are stored or whether your device is safe, and it can't promise an account is secure. It flags what is visible on the chain.</p>
+</section>
+</div>
+<footer style="text-align:center;padding:40px 18px;color:#8b93a1;font-size:13px">
+  <div><a href="index.html" style="color:#ffd60a">cipherx1logistics.com</a> · <a href="https://x.com/cipherx1llc" style="color:#cdd2db">@cipherx1llc</a></div>
+  <div style="margin-top:8px;font-size:11px;color:#565c68">CipherX1™ and KeyGuardian™ are trademarks of CipherX1 Logistics LLC.</div>
+</footer>
+<script>
+const API = 'https://proton.eosusa.io';
+const NAME_RE = /^[a-z1-5.]{1,12}$/;
+const $ = (id) => document.getElementById(id);
+function el(tag, cls, text) { const n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; }
+function keyType(k) {
+  if (k.startsWith('PUB_WA_')) return 'wa';
+  if (k.startsWith('PUB_R1_')) return 'r1';
+  if (k.startsWith('PUB_K1_') || k.startsWith('EOS')) return 'k1';
+  return 'other';
+}
+function canonical(k) { return k.startsWith('EOS') ? 'K1:' + k.slice(3) : k; }
+function daysAgo(ts) { const t = Date.parse(ts.endsWith('Z') ? ts : ts + 'Z'); return Math.floor((Date.now() - t) / 86400000); }
+
+// Pure analysis: permissions + recent permission changes -> findings.
+function analyze(acct, perms, changes) {
+  const out = [];
+  const add = (level, title, detail) => out.push({ level, title, detail });
+  const byName = Object.fromEntries(perms.map(p => [p.perm_name, p]));
+  const keysOf = (p) => (p && p.required_auth.keys || []).map(k => k.key);
+  const nullOnly = (p) => p && keysOf(p).length === 0 && (p.required_auth.accounts || []).length > 0 &&
+    p.required_auth.accounts.every(a => a.permission.actor === 'eosio.null');
+  const owner = byName.owner, active = byName.active;
+  if (nullOnly(owner) && nullOnly(active)) {
+    add('good', 'Locked forever', 'Both owner and active belong to eosio.null, which has no keys. Nobody can ever move anything out of this account. That is how a burn address should look.');
+    return out;
+  }
+  for (const p of perms) {
+    const ra = p.required_auth;
+    const weight = (ra.keys || []).reduce((s, k) => s + k.weight, 0) + (ra.accounts || []).reduce((s, a) => s + a.weight, 0);
+    if (weight < ra.threshold) add('flag', `"${p.perm_name}" can never sign`, `It needs ${ra.threshold} but its keys and accounts only add up to ${weight}. Anything that requires this permission is locked.`);
+    const signers = (ra.keys || []).length + (ra.accounts || []).length;
+    for (const a of (ra.accounts || [])) {
+      const who = `${a.permission.actor}@${a.permission.permission}`;
+      const alone = a.weight >= ra.threshold;
+      if (a.permission.actor === 'eosio.null') continue;
+      if (!alone) {
+        add('note', `Account ${a.permission.actor} shares control of your "${p.perm_name}"`, `${who} is one of ${signers} signers with weight ${a.weight}. ${ra.threshold} is needed, so it can't sign alone.`);
+      } else if (a.permission.permission === 'eosio.code') {
+        if (a.permission.actor === acct) add(p.perm_name === 'owner' ? 'flag' : 'note', `This account's own contract can use "${p.perm_name}"`, `${who} is listed. That's normal for a smart contract account, but it means the contract code can act with this permission.`);
+        else add('flag', `Another contract can act as your "${p.perm_name}"`, `${who} is listed with enough weight to sign alone. The code deployed on ${a.permission.actor} can use your ${p.perm_name} permission. Make sure you trust it and meant to allow this.`);
+      } else {
+        add(p.perm_name === 'owner' ? 'flag' : 'note', `Account ${a.permission.actor} can sign as your "${p.perm_name}" on its own`, `${who} has weight ${a.weight}, enough to meet the ${ra.threshold} needed. Whoever controls that account can use this permission without anyone else.`);
+      }
+    }
+  }
+  const ok = keysOf(owner).map(canonical), ak = keysOf(active).map(canonical);
+  const shared = ok.filter(k => ak.includes(k));
+  if (shared.length) add('note', 'The same key controls owner and active', 'If that one key is stolen, both permissions are lost together, and your owner key can no longer rescue the account.');
+  if (owner && owner.required_auth.threshold === 1 && keysOf(owner).length + (owner.required_auth.accounts || []).length === 1)
+    add('note', 'One key or account can change everything', 'Your owner permission has a single signer. Whoever controls it can replace every other key on the account.');
+  const all = perms.flatMap(keysOf);
+  const n = { wa: 0, r1: 0, k1: 0, other: 0 }; for (const k of all) n[keyType(k)]++;
+  if (n.wa) add('good', `${n.wa} WebAuth passkey${n.wa > 1 ? 's' : ''}`, 'Protected by your device and unlocked with Face ID, a fingerprint or your PIN. There is no private-key text to copy or steal.');
+  if (n.r1) add('note', `${n.r1} R1 key${n.r1 > 1 ? 's' : ''} (P-256)`, 'The key type that security keys like a YubiKey and secure chips use. The chain can\'t show whether this one actually lives in hardware, so keep it that way if it does.');
+  if (n.k1) add('note', `${n.k1} classic private key${n.k1 > 1 ? 's' : ''} (K1)`, 'Whoever has the private key text controls what it signs for. Make sure it isn\'t saved in a notes app, a screenshot or any plain-text file.');
+  const custom = perms.filter(p => p.perm_name !== 'owner' && p.perm_name !== 'active');
+  for (const p of custom) {
+    const links = (p.linked_actions || []).map(l => `${l.account}::${l.action || '*'}`);
+    add('note', `Custom permission "${p.perm_name}"`, links.length ? `Linked to: ${links.join(', ')}.` : 'Not linked to any action yet.');
+  }
+  if (changes.length) {
+    const last = changes[0], d = daysAgo(last['@timestamp']);
+    const what = last.act.name === 'updateauth' ? 'keys or permissions were changed' : last.act.name === 'deleteauth' ? 'a permission was deleted' : last.act.name === 'linkauth' ? 'a permission was linked to an action' : 'a permission link was removed';
+    const when = d <= 0 ? 'today' : d === 1 ? 'yesterday' : `${d} days ago`;
+    add(d <= 7 ? 'flag' : 'note', `Last change: ${what}, ${when}`, d <= 7 ? 'If you or your team didn\'t do this, treat it as an emergency: someone may have control of your account.' : `On ${last['@timestamp'].slice(0, 10)} (UTC).`);
+  } else add('note', 'No recent permission changes found', 'The history service shows no key or permission changes for this account.');
+  return out;
+}
+
+async function post(path, body) {
+  const r = await fetch(API + path, { method: 'POST', body: JSON.stringify(body) });
+  if (!r.ok) throw new Error(r.status === 500 ? 'not found' : 'HTTP ' + r.status);
+  return r.json();
+}
+
+function render(acct, perms, findings) {
+  const box = $('result'); box.replaceChildren();
+  const head = el('div', 'rh');
+  head.append(el('h2', null, acct));
+  const a = el('a', null, 'View on the XPR explorer →'); a.href = 'https://explorer.xprnetwork.org/account/' + encodeURIComponent(acct); a.target = '_blank'; a.rel = 'noopener';
+  head.append(a); box.append(head);
+  const counts = { flag: 0, note: 0, good: 0 }; findings.forEach(f => counts[f.level]++);
+  box.append(el('p', 'sum', `${counts.flag} flag${counts.flag === 1 ? '' : 's'} · ${counts.note} note${counts.note === 1 ? '' : 's'} · ${counts.good} good sign${counts.good === 1 ? '' : 's'}`));
+  const order = { flag: 0, note: 1, good: 2 };
+  for (const f of findings.sort((x, y) => order[x.level] - order[y.level])) {
+    const c = el('div', 'f ' + f.level);
+    const t = el('div', 'ft'); t.append(el('span', 'tag', f.level === 'flag' ? 'FLAG' : f.level === 'good' ? 'GOOD' : 'NOTE'), el('span', null, f.title));
+    c.append(t, el('p', null, f.detail)); box.append(c);
+  }
+  const ks = el('details', 'keys'); ks.append(el('summary', null, 'Show every permission and key'));
+  for (const p of perms) {
+    const d = el('div', 'perm'); d.append(el('b', null, `${p.perm_name}${p.parent ? ' (parent: ' + p.parent + ')' : ''} — needs ${p.required_auth.threshold}`));
+    for (const k of p.required_auth.keys) d.append(el('code', null, `key ${k.key}  weight ${k.weight}`));
+    for (const x of p.required_auth.accounts) d.append(el('code', null, `account ${x.permission.actor}@${x.permission.permission}  weight ${x.weight}`));
+    ks.append(d);
+  }
+  box.append(ks);
+  const cta = el('div', 'cta');
+  cta.append(el('p', null, 'This page checks once. KeyGuardian keeps watching your accounts while it runs on your computer and alerts you the instant an unauthorized change appears. Guardian adds YubiKey-signed emergency rotation.'));
+  const b = el('a', 'btn', 'Try KeyGuardian free for 8 days →'); b.href = 'keyguardian.html'; cta.append(b); box.append(cta);
+  box.hidden = false;
+}
+
+async function check(ev) {
+  if (ev) ev.preventDefault();
+  const acct = $('acct').value.trim().toLowerCase();
+  const msg = $('msg'); msg.textContent = '';
+  $('result').hidden = true;
+  if (!NAME_RE.test(acct)) { msg.textContent = 'XPR account names are 1 to 12 characters: a–z, 1–5 and dots.'; return; }
+  $('go').disabled = true; msg.textContent = 'Reading the XPR chain…';
+  try {
+    const a = await post('/v1/chain/get_account', { account_name: acct });
+    let changes = [];
+    try {
+      const h = await fetch(`${API}/v2/history/get_actions?account=${encodeURIComponent(acct)}&filter=eosio:updateauth,eosio:deleteauth,eosio:linkauth,eosio:unlinkauth&limit=10&sort=desc`).then(r => r.json());
+      changes = (h.actions || []).filter(x => x.act && x.act.data && x.act.data.account === acct);
+    } catch (_) { /* history is optional */ }
+    render(acct, a.permissions, analyze(acct, a.permissions, changes));
+    msg.textContent = '';
+  } catch (e) {
+    msg.textContent = String(e.message) === 'not found' ? `No XPR account named "${acct}" exists.` : 'Could not reach the XPR chain right now. Try again in a minute.';
+  } finally { $('go').disabled = false; }
+}
+document.getElementById('form').addEventListener('submit', check);
+</script>
+</body>
+</html>
