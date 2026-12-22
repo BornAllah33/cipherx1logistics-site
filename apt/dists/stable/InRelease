@@ -7,14 +7,14 @@ Suite: stable
 Codename: stable
 Architectures: amd64
 Components: main
-Date: Mon, 21 Dec 2026 06:07:57 UTC
+Date: Tue, 22 Dec 2026 16:35:16 UTC
 SHA256:
- 4210f6287d742444d21dc7b3e0b3424a0c9200431a5a882cf92e1b02a50d8ac3 4511 main/binary-amd64/Packages
- 38912a34c7c8998a7e0d93a894f2ff3f4d29fec35699a0df0f4d494e7754e41a 2030 main/binary-amd64/Packages.gz
+ e8cc509cd5f4a30ae7d8d7a663a33d49dcd741eb8a07c1cae4e98cbb94bb4d38 4511 main/binary-amd64/Packages
+ 815ef978ec5915c8af8ca5f65057454e27ca542cca042651ba8a8048b9deaaa5 2034 main/binary-amd64/Packages.gz
 -----BEGIN PGP SIGNATURE-----
 
-iHUEARYKAB0WIQRAQUnfzY2FBn3y/OMO5OxIYzw+5wUCayjCPQAKCRAO5OxIYzw+
-5yfBAP0UV3YJsiP+rd8Ae8pNjtII25deT10r2OkjSCeffEtVFwD/Z0bnuZ47l4yk
-R54uSZSxj+Z6uk/X5lfdqRjk97vLLQ8=
-=rkjO
+iHUEARYKAB0WIQRAQUnfzY2FBn3y/OMO5OxIYzw+5wUCayqmxAAKCRAO5OxIYzw+
+59uJAP9yUfSSFGYl4itd6nGErM+4T8yBm8OCEPX0qtGvvWtr1gEAir5E25rhxhfi
+E6O60gYqIUB53m1NUNwnFFO9BpVpmwU=
+=2n3j
 -----END PGP SIGNATURE-----

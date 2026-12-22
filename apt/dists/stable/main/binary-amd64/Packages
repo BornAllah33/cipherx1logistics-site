@@ -59,7 +59,7 @@ MD5sum: fa8bf3ec1baa15dc3fb00fad440311a3
 SHA256: deb1973c5dabfb6d072f7e82716e889beffc3d8881f651783762a88fcf03fc89
 
 Package: rugalert
-Version: 0.1.3+202612210607
+Version: 0.1.4+202612221635
 Section: utils
 Priority: optional
 Architecture: amd64
@@ -72,13 +72,13 @@ Description: RugAlert - rug-pull risk scanner for XPR Network
  bot oracle (/oracle) + on-demand scan (/scan). Explainable and fail-safe: it
  never issues a CRITICAL call on data it could not fully read. Non-custodial -
  never signs, holds a key, or moves funds.
-Filename: pool/main/rugalert_0.1.3+202612210607_amd64.deb
-Size: 909086
-MD5sum: 1066ae2083715bab94f01f1cf6ba58ae
-SHA256: 2367ff1c5d2f512a22d8dfdc74bd4f8a4b1caa54f22a514e1076eef51ab32edc
+Filename: pool/main/rugalert_0.1.4+202612221635_amd64.deb
+Size: 909414
+MD5sum: 98bbc237de95bb084abed3a490d01307
+SHA256: 3c3155d266b94f16a63d5c38e03cf62fbaf7511fcf81bcd72355c46333bccda9
 
 Package: rust-matrix-console
-Version: 1.0.3+202612210535
+Version: 1.0.4+202612221634
 Section: utils
 Priority: optional
 Architecture: amd64
@@ -94,8 +94,8 @@ Description: Rust Matrix - secure sandbox + Mission Control for AI agents
  unlocks with a touch (plus your PIN, if you keep that on); you choose which
  actions need a tap. Command line: rust-matrix-engine. C library and header for
  embedding: /usr/lib/rust-matrix/librust_matrix.so, /usr/include/rust_matrix.h.
-Filename: pool/main/rust-matrix-console_1.0.3+202612210535_amd64.deb
-Size: 6702556
-MD5sum: fe8c2ff1ad184b595afbd8596d1ae588
-SHA256: 1f625389a5a7d02608d3b71f91ec4acb1f0345f72c70793eb05cb8660c183a0d
+Filename: pool/main/rust-matrix-console_1.0.4+202612221634_amd64.deb
+Size: 6703056
+MD5sum: b8deef7bb781b45bcd4f8f71f468972c
+SHA256: b49146474ab97bce8ea3a17d8e574a4091ec25ad707f93204bc4096fa6b6a5f5
 
