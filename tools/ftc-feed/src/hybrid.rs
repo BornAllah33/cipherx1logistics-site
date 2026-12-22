@@ -1,12 +1,12 @@
-//! cipherx1 :: hybrid — CipherX1 hybrid signatures: Ed25519 + ML-DSA-65, both must check out.
+//! cipherx1 :: hybrid — CipherX1 hybrid signatures: Ed25519 + ML-DSA-87, both must check out.
 //! by King Power Allah — 8, Build or Destroy — peace!
 //!
 //! One signature, two algorithms, so it stays trustworthy if either one is
 //! ever broken:
 //!
 //! * **Ed25519** — the classic, battle-tested elliptic-curve signature.
-//! * **ML-DSA-65** — NIST's post-quantum signature standard (FIPS 204,
-//!   security category 3), built to resist future quantum computers.
+//! * **ML-DSA-87** — NIST's post-quantum signature standard (FIPS 204,
+//!   security category 5), built to resist future quantum computers.
 //!
 //! A message counts as signed only if **both** signatures verify. The math
 //! comes from well-known open-source crates (`ed25519-dalek`; RustCrypto
@@ -14,31 +14,31 @@
 //! exactly why it never stands alone here). The design, format and every
 //! check around them are CipherX1's, in Matrix Rust.
 //!
-//! Both signatures are bound to the context "CX1-HYBRID-v1", so a signature
+//! Both signatures are bound to the context "CX1-HYBRID-v2", so a signature
 //! made for this scheme can't be replayed as an ordinary one.
 //!
 //! Signature file (text):
 //! ```text
-//! CX1-HYBRID 1
+//! CX1-HYBRID 2
 //! ed25519 <128 hex>
-//! mldsa65 <hex>
+//! mldsa87 <hex>
 //! ```
 //! Shared word for word by the FTC job and PayShield.
 
 use ed25519_dalek::Signer;
-use ml_dsa::{EncodedSignature, EncodedVerifyingKey, MlDsa65};
+use ml_dsa::{EncodedSignature, EncodedVerifyingKey, MlDsa87};
 use zeroize::Zeroize;
 
 /// King Power Allah, letter by letter (A=1..Z=26): 152 → 1+5+2 = 8.
 pub const KPA_GEMATRIA_8: u32 = 152;
 
-pub const MAGIC: &str = "CX1-HYBRID 1";
+pub const MAGIC: &str = "CX1-HYBRID 2";
 /// Binds both signatures to this scheme.
-pub const CONTEXT: &[u8] = b"CX1-HYBRID-v1";
+pub const CONTEXT: &[u8] = b"CX1-HYBRID-v2";
 pub const ED_PUB_LEN: usize = 32;
 pub const ED_SIG_LEN: usize = 64;
-pub const ML_PUB_LEN: usize = 1952;
-pub const ML_SIG_LEN: usize = 3309;
+pub const ML_PUB_LEN: usize = 2592;
+pub const ML_SIG_LEN: usize = 4627;
 
 pub fn hex(bytes: &[u8]) -> String {
     bytes.iter().map(|b| format!("{b:02x}")).collect()
@@ -82,8 +82,8 @@ fn ed_message(msg: &[u8]) -> Vec<u8> {
 }
 
 /// The two signing keys, from one 64-byte secret: the first half seeds
-/// Ed25519, the second half seeds ML-DSA-65 (FIPS 204 key generation).
-fn keys(secret: &[u8; 64]) -> (ed25519_dalek::SigningKey, ml_dsa::SigningKey<MlDsa65>) {
+/// Ed25519, the second half seeds ML-DSA-87 (FIPS 204 key generation).
+fn keys(secret: &[u8; 64]) -> (ed25519_dalek::SigningKey, ml_dsa::SigningKey<MlDsa87>) {
     let mut ed_seed = [0u8; 32];
     let mut ml_seed = [0u8; 32];
     for (i, b) in secret.iter().enumerate() {
@@ -94,13 +94,13 @@ fn keys(secret: &[u8; 64]) -> (ed25519_dalek::SigningKey, ml_dsa::SigningKey<MlD
         }
     }
     let ed = ed25519_dalek::SigningKey::from_bytes(&ed_seed);
-    let ml = ml_dsa::SigningKey::<MlDsa65>::from_seed(&ml_seed.into());
+    let ml = ml_dsa::SigningKey::<MlDsa87>::from_seed(&ml_seed.into());
     ed_seed.zeroize();
     ml_seed.zeroize();
     (ed, ml)
 }
 
-/// Public keys for a secret: (Ed25519 hex, ML-DSA-65 hex).
+/// Public keys for a secret: (Ed25519 hex, ML-DSA-87 hex).
 pub fn public_keys(secret: &[u8; 64]) -> (String, String) {
     let (ed, ml) = keys(secret);
     (hex(ed.verifying_key().as_bytes()), hex(&ml.expanded_key().verifying_key().encode()))
@@ -111,7 +111,7 @@ pub fn sign(secret: &[u8; 64], msg: &[u8]) -> Result<String, String> {
     let (ed, ml) = keys(secret);
     let e = ed.sign(&ed_message(msg));
     let m = ml.expanded_key().sign_deterministic(msg, CONTEXT).map_err(|_| "ML-DSA signing failed")?;
-    Ok(format!("{MAGIC}\ned25519 {}\nmldsa65 {}\n", hex(&e.to_bytes()), hex(&m.encode())))
+    Ok(format!("{MAGIC}\ned25519 {}\nmldsa87 {}\n", hex(&e.to_bytes()), hex(&m.encode())))
 }
 
 /// The two signatures in a signature file. Strict: exact header, exact
@@ -122,14 +122,14 @@ pub fn parse(sig_text: &str) -> Option<(Vec<u8>, Vec<u8>)> {
         return None;
     }
     let ed = unhex(lines.next()?.strip_prefix("ed25519 ")?, ED_SIG_LEN)?;
-    let ml = unhex(lines.next()?.strip_prefix("mldsa65 ")?, ML_SIG_LEN)?;
+    let ml = unhex(lines.next()?.strip_prefix("mldsa87 ")?, ML_SIG_LEN)?;
     if lines.any(|l| !l.trim().is_empty()) {
         return None;
     }
     Some((ed, ml))
 }
 
-/// True only if BOTH the Ed25519 and the ML-DSA-65 signature are valid for
+/// True only if BOTH the Ed25519 and the ML-DSA-87 signature are valid for
 /// `msg` under the given public keys (hex).
 pub fn verify(ed_pub_hex: &str, ml_pub_hex: &str, msg: &[u8], sig_text: &str) -> bool {
     let Some((ed_sig, ml_sig)) = parse(sig_text) else { return false };
@@ -142,10 +142,10 @@ pub fn verify(ed_pub_hex: &str, ml_pub_hex: &str, msg: &[u8], sig_text: &str) ->
     .is_some();
     let ml_ok = (|| {
         let pk_bytes = unhex(ml_pub_hex, ML_PUB_LEN)?;
-        let pk_enc = EncodedVerifyingKey::<MlDsa65>::try_from(pk_bytes.as_slice()).ok()?;
-        let key = ml_dsa::VerifyingKey::<MlDsa65>::decode(&pk_enc);
-        let sig_enc = EncodedSignature::<MlDsa65>::try_from(ml_sig.as_slice()).ok()?;
-        let sig = ml_dsa::Signature::<MlDsa65>::decode(&sig_enc)?;
+        let pk_enc = EncodedVerifyingKey::<MlDsa87>::try_from(pk_bytes.as_slice()).ok()?;
+        let key = ml_dsa::VerifyingKey::<MlDsa87>::decode(&pk_enc);
+        let sig_enc = EncodedSignature::<MlDsa87>::try_from(ml_sig.as_slice()).ok()?;
+        let sig = ml_dsa::Signature::<MlDsa87>::decode(&sig_enc)?;
         key.verify_with_context(msg, CONTEXT, &sig).then_some(())
     })()
     .is_some();
@@ -215,10 +215,20 @@ mod tests {
     #[test]
     fn strict_parsing() {
         assert!(parse("").is_none());
-        assert!(parse("CX1-HYBRID 1\ned25519 00\nmldsa65 00\n").is_none());
+        assert!(parse("CX1-HYBRID 2\ned25519 00\nmldsa87 00\n").is_none());
         let good = sign(&secret(3), b"m").unwrap();
         assert!(parse(&format!("{good}extra\n")).is_none());
-        assert!(parse(&good.replace("CX1-HYBRID 1", "CX1-HYBRID 2")).is_none());
+        assert!(parse(&good.replace("CX1-HYBRID 2", "CX1-HYBRID 3")).is_none());
+    }
+
+    #[test]
+    fn an_old_cx1_hybrid_1_file_is_refused() {
+        // A version-1 file (ML-DSA-65, context CX1-HYBRID-v1) never passes here.
+        let (e, m) = public_keys(&secret(7));
+        let good = sign(&secret(7), b"msg").unwrap();
+        let old = good.replace("CX1-HYBRID 2", "CX1-HYBRID 1").replace("mldsa87 ", "mldsa65 ");
+        assert!(parse(&old).is_none());
+        assert!(!verify(&e, &m, b"msg", &old));
     }
 
     proptest::proptest! {

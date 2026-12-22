@@ -8,7 +8,7 @@
 //! only reads a list that signature checks out on.
 //!
 //!   ftc-feed keygen                     new signing key: secret → stdout, public → stderr
-//!   ftc-feed keygen-hybrid              new hybrid (Ed25519 + ML-DSA-65) key, same way
+//!   ftc-feed keygen-hybrid              new hybrid (Ed25519 + ML-DSA-87) key, same way
 //!   ftc-feed fetch <days-dir> [budget]  fetch missing/unsettled days (≤ budget requests)
 //!   ftc-feed build <days-dir> <list> <sig>
 //!
@@ -26,6 +26,9 @@ mod ftclist;
 // Shared word for word with PayShield; the app uses the verifying half.
 #[allow(dead_code)]
 mod hybrid;
+// The previous CX1-HYBRID 1 (ML-DSA-65), only until January 23, 2027 (see the file).
+#[allow(dead_code)]
+mod hybrid_v1;
 
 use ed25519_dalek::{Signer, SigningKey};
 use ftclist::{fmt_date, hex, parse_date, render, ten_digits, unhex, WINDOW_DAYS};
@@ -262,20 +265,36 @@ fn cmd_build(dir: &Path, list: &Path, sig: &Path) -> Result<(), String> {
     let s = sk.sign(text.as_bytes());
     std::fs::write(list, &text).map_err(|e| e.to_string())?;
     std::fs::write(sig, format!("{}\n", hex(&s.to_bytes()))).map_err(|e| e.to_string())?;
-    // CipherX1 hybrid signature (Ed25519 + ML-DSA-65), next to the list.
+    // CipherX1 hybrid signature, CX1-HYBRID 2 (Ed25519 + ML-DSA-87): the file
+    // PayShield reads. Required: no list is published without it.
+    let mut hk = std::env::var("FTC_HYBRID2_KEY").map_err(|_| "FTC_HYBRID2_KEY is not set")?;
+    let secret = hybrid::unhex(&hk, 64).and_then(|v| <[u8; 64]>::try_from(v).ok());
+    hk.zeroize();
+    let mut secret = secret.ok_or("FTC_HYBRID2_KEY is not 128 hex characters")?;
+    let hs = hybrid::sign(&secret, text.as_bytes());
+    let (he, hm) = hybrid::public_keys(&secret);
+    secret.zeroize();
+    let hs = hs?;
+    if !hybrid::verify(&he, &hm, text.as_bytes(), &hs) {
+        return Err("hybrid signature did not verify".into());
+    }
+    std::fs::write(sig.with_extension("hsig2"), hs).map_err(|e| e.to_string())?;
+    println!("hybrid signed (ed25519 {}…, mldsa87 {}…)", he.get(..12).unwrap_or(""), hm.get(..12).unwrap_or(""));
+    // The old CX1-HYBRID 1 file, for PayShield copies from before the switch,
+    // only while FTC_HYBRID_KEY is set (the workflow unsets it on Jan 23, 2027).
     if let Ok(mut hk) = std::env::var("FTC_HYBRID_KEY") {
-        let secret = hybrid::unhex(&hk, 64).and_then(|v| <[u8; 64]>::try_from(v).ok());
+        let secret = hybrid_v1::unhex(&hk, 64).and_then(|v| <[u8; 64]>::try_from(v).ok());
         hk.zeroize();
         let mut secret = secret.ok_or("FTC_HYBRID_KEY is not 128 hex characters")?;
-        let hs = hybrid::sign(&secret, text.as_bytes());
-        let (he, hm) = hybrid::public_keys(&secret);
+        let hs = hybrid_v1::sign(&secret, text.as_bytes());
+        let (he, hm) = hybrid_v1::public_keys(&secret);
         secret.zeroize();
         let hs = hs?;
-        if !hybrid::verify(&he, &hm, text.as_bytes(), &hs) {
-            return Err("hybrid signature did not verify".into());
+        if !hybrid_v1::verify(&he, &hm, text.as_bytes(), &hs) {
+            return Err("old hybrid signature did not verify".into());
         }
         std::fs::write(sig.with_extension("hsig"), hs).map_err(|e| e.to_string())?;
-        println!("hybrid signed (ed25519 {}…, mldsa65 {}…)", he.get(..12).unwrap_or(""), hm.get(..12).unwrap_or(""));
+        println!("old hybrid signed (ed25519 {}…, mldsa65 {}…)", he.get(..12).unwrap_or(""), hm.get(..12).unwrap_or(""));
     }
     println!("list {} to {}: {} numbers, {} bytes", fmt_date(from), fmt_date(to), rows.len(), text.len());
     println!("public key {}", hex(sk.verifying_key().as_bytes()));
@@ -303,7 +322,7 @@ fn cmd_keygen_hybrid() -> Result<(), String> {
     println!("{h}");
     h.zeroize();
     eprintln!("hybrid ed25519 {e}");
-    eprintln!("hybrid mldsa65 {m}");
+    eprintln!("hybrid mldsa87 {m}");
     Ok(())
 }
 
