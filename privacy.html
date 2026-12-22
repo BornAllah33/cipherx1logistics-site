@@ -39,9 +39,9 @@
 <body>
 <div class="wrap">
   <h1>Privacy Policy</h1>
-  <div class="eff">CipherX1 Logistics · effective November 9, 2026</div>
+  <div class="eff">CipherX1 Logistics · effective December 22, 2026</div>
 
-  <p>CipherX1 Logistics builds security tools — RugAlert, PayShield, Bot Blockk, KeyGuardian, Rust Matrix, and CosmicRust. This policy covers all of them. The short version: <b>our apps do not collect your personal data.</b> We built them read-only and non-custodial on purpose, so there is very little about you for us to have.</p>
+  <p>CipherX1 Logistics builds security tools — RugAlert, PayShield, Bot Blockk, KeyGuardian, Rust Matrix and Agentic Rust Coding Loop. This policy covers all of them. The short version: <b>our apps do not collect your personal data.</b> We built them read-only and non-custodial on purpose, so there is very little about you for us to have.</p>
 
   <div class="card">
     <h2>What we collect</h2>
@@ -53,17 +53,30 @@
   <h2>Data the apps read (not collect)</h2>
   <ul>
     <li><b>Public blockchain data.</b> RugAlert and our other on-chain tools read publicly available data from the XPR Network (for example a token's market, the account that launched it, public reputation scores). This is public information on a public ledger. We read it; we do not store it about you.</li>
-    <li><b>Read-only and non-custodial.</b> Our apps never hold your private keys, never sign transactions for you, and never move funds. Any payment you make is a transaction <b>you</b> sign in your own wallet.</li>
+    <li><b>Non-custodial.</b> Our apps never ask for or hold your wallet private keys or 12 words, and never move your funds. Any payment you make is a transaction <b>you</b> sign in your own wallet. The one transaction an app can sign is a KeyGuardian emergency rotation you approve, signed on your own YubiKey.</li>
   </ul>
 
   <h2>If you buy a paid tier</h2>
-  <p>Upgrades are optional and happen on our website, not inside the mobile apps. When you pay, you sign a transaction in your own WebAuth wallet to our account <code>yacubai</code> on the XPR Network. Because it is a blockchain payment:</p>
+  <p>Upgrades are optional and are bought on our website.</p>
+  <p><b>Paying by card.</b> Card payments are handled by Stripe on Stripe's own checkout page. Your card details go to Stripe, not to us, and Stripe's privacy policy covers what its checkout collects. We see the order details Stripe provides to sellers, including the activation code you entered and any contact details Stripe's checkout asked you for, so we can approve the order.</p>
+  <p><b>Paying with crypto.</b> You sign a transaction in your own WebAuth wallet to our account <code>yacubai</code> on the XPR Network. Because it is a blockchain payment:</p>
   <ul>
     <li>The transaction — your wallet account, the amount, and the memo — is recorded on the <b>public</b> XPR ledger by the network, not by us. Anyone can see on-chain transactions; that is how the chain works.</li>
     <li><b>We never send you tokens, airdrops or "claim" links, and we never ask for your private key or 12 words.</b> A tiny transfer that shows up in your wallet with a link, or from a lookalike account name, is a scam — ignore it and never copy an address from your transaction history; always copy it from this site.</li>
-    <li><b>Updates:</b> on Linux, updates come through your normal system updater from cipherx1logistics.com. On Windows and Mac, each app reads one small public file from cipherx1logistics.com when it opens to see if a newer version exists. Nothing about you is sent. To turn that off, create an empty file named <code>no-update-check</code> in the app's settings folder.</li>
     <li>We never ask for your email, name or address. The memo only says which product and plan you bought plus a random activation code your app made (for example <code>cx1:payshield:plus:AB12-CD34-EF56-7890</code>). The code identifies nothing about you; it just makes sure the purchase unlocks your copy of the app and no one else's. You activate it yourself inside the app.</li>
     <li>Your license is verified either on-chain or with an offline signed key on your own device. We do not run a server that tracks your usage.</li>
+  </ul>
+
+  <h2>Every connection the apps make</h2>
+  <p>Everything else runs on your computer. These are the only places the apps connect to. None of them receives your name or email, and the only file contents that ever leave your computer are the code you send in Agentic Rust Coding Loop's Hosted mode:</p>
+  <ul>
+    <li><b>All apps, activation:</b> public XPR Network nodes, to find the payment from the XPR account you entered. If you paid in a token whose dollar price moves, the app also reads a public price feed (CoinGecko) to value the payment.</li>
+    <li><b>All apps, updates:</b> on Linux, updates come through your normal system updater from our signed software source at cipherx1logistics.com. On Windows and Mac, each app reads one small public file (<code>cipherx1logistics.com/updates.json</code>) when it opens to see if a newer version exists; Linux apps never make that request. To turn it off, create an empty file named <code>no-update-check</code> in the app's settings folder.</li>
+    <li><b>KeyGuardian and RugAlert:</b> public XPR Network nodes, to read public on-chain data. RugAlert also reads the public Metal X DEX API. When you approve a KeyGuardian emergency rotation, it sends the YubiKey-signed transaction to the XPR Network.</li>
+    <li><b>Bot Blockk:</b> downloads CISA's public list of known exploited vulnerabilities, to match it against the software on your computer. This is on by default and can be switched off in the app. Its fleet reporting is opt-in and off by default; when turned on, it sends a redacted report of each blocked action only to an address you set.</li>
+    <li><b>PayShield:</b> if you turn on its FTC reports switch (off by default), it downloads our signed list of FTC-reported phone numbers from cipherx1logistics.com, and checks numbers against it on your computer. Turning the switch off deletes the list.</li>
+    <li><b>Agentic Rust Coding Loop:</b> in Hosted mode, the code you translate, plus compiler errors during the repair loop, is sent to Anthropic's API with your own Anthropic key, and Anthropic's policies apply to it. In Local mode it goes only to a model server on your own computer (localhost), and nothing leaves the machine.</li>
+    <li><b>Rust Matrix:</b> only the activation and update connections above.</li>
   </ul>
 
   <h2>What we never do</h2>
@@ -74,7 +87,7 @@
   </ul>
 
   <h2>Third parties</h2>
-  <p>To show live prices and read public chain data, the apps may call public API endpoints (for example a price feed and public XPR Network RPC nodes). These requests carry no personal information beyond what any app needs to make a network request. We do not control those providers' own policies.</p>
+  <p>The services listed above (public XPR Network nodes, CoinGecko, CISA, the Metal X DEX API, Stripe, and Anthropic in Agentic Rust Coding Loop's Hosted mode) receive only what each request needs. Like any website, they can see the internet address a request comes from. We do not control those providers' own policies.</p>
 
   <h2>Children</h2>
   <p>Our apps are not directed at children under 13 and do not knowingly collect data from them.</p>

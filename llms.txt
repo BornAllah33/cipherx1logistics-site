@@ -1,0 +1,23 @@
+# CipherX1 Logistics
+
+> CipherX1 Logistics LLC builds security software for AI agents and XPR Network accounts, written in Rust. The apps run on the customer's own computer, on Linux, Windows and Mac. It is a software company, not a shipping or freight company.
+
+## Apps
+
+- [Rust Matrix](https://cipherx1logistics.com/rust-matrix.html): Agent Mission Control, a Rust-native sandbox that checks every AI agent action, has an instant kill switch, and keeps a tamper-evident audit log.
+- [Bot Blockk](https://cipherx1logistics.com/bot-blockk.html): a local runtime firewall for AI agents; flags unsafe commands, transfers and file actions and checks new programs for crypto-malware.
+- [KeyGuardian](https://cipherx1logistics.com/keyguardian.html): watches XPR Network accounts' on-chain authority and alerts when an unauthorized change appears; Guardian adds YubiKey-signed emergency rotation.
+- [PayShield](https://cipherx1logistics.com/payshield.html): checks invoices, statements and vendor files for scam signals and warns when a bank account or crypto wallet isn't the one expected.
+- [RugAlert](https://cipherx1logistics.com/rugalert.html): reads public XPR chain and Simple DEX data and flags the conditions that make a rug pull possible.
+- [Agentic Rust Coding Loop](https://cipherx1logistics.com/agentic-rust-coding-loop.html): translates C/C++, COBOL, Go and Python to Rust, with a self-correcting compile loop.
+
+## Free tools and guides
+
+- [Free XPR key check](https://cipherx1logistics.com/xpr-key-check.html): shows who can sign for any XPR Network account, which keys are hardware-backed or classic, and when its permissions last changed. Reads public chain data only.
+- [What is agentic AI security?](https://cipherx1logistics.com/agentic-ai-security.html)
+- [Fake Meeting Survival Guide](https://cipherx1logistics.com/fake-meeting-guide.html)
+
+## More
+
+- [FAQ](https://cipherx1logistics.com/faq.html)
+- [Privacy policy](https://cipherx1logistics.com/privacy.html)
