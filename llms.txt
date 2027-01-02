@@ -8,7 +8,7 @@
 - [Bot Blockk](https://cipherx1logistics.com/bot-blockk.html): a local runtime firewall for AI agents; flags unsafe commands, transfers and file actions and checks new programs for crypto-malware.
 - [KeyGuardian](https://cipherx1logistics.com/keyguardian.html): watches XPR Network accounts' on-chain authority and alerts when an unauthorized change appears; Guardian adds YubiKey-signed emergency rotation.
 - [PayShield](https://cipherx1logistics.com/payshield.html): checks invoices, statements and vendor files for scam signals and warns when a bank account or crypto wallet isn't the one expected.
-- [RugAlert](https://cipherx1logistics.com/rugalert.html): reads public XPR chain and Simple DEX data and flags the conditions that make a rug pull possible.
+- [RugAlert](https://cipherx1logistics.com/rugalert.html): reads public XPR chain data and the Metal X DEX and flags the conditions that make a rug pull possible.
 - [Agentic Rust Coding Loop](https://cipherx1logistics.com/agentic-rust-coding-loop.html): translates C/C++, COBOL, Go and Python to Rust, with a self-correcting compile loop.
 
 ## Free tools and guides

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>RugAlert — XPR Rug-Pull Risk Scanner | CipherX1</title>
-<meta name="description" content="RugAlert reads public XPR chain + Simple DEX data and flags the conditions that make a rug possible — before a bot ever enters the pool. Read-only, explainable, non-custodial.">
+<meta name="description" content="RugAlert reads public XPR chain data and the Metal X DEX and flags the rug conditions it checks — before a bot trades. Read-only, explainable, non-custodial.">
 <style>
   :root{--bg:#000;--card:#0b0d11;--line:#1c2028;--ink:#f5f7fa;--dim:#8b93a1;--gold:#ffd60a;--ok:#30d158;--bad:#ff453a;
     --spec:linear-gradient(115deg,#e60000 0%,#ff7a00 14%,#ffd500 28%,#00b140 44%,#00a7b5 58%,#0b3fd6 72%,#3a1bb0 84%,#6e0a0a 100%);}
@@ -63,14 +63,14 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="CipherX1 Logistics">
 <meta property="og:title" content="RugAlert — XPR Rug-Pull Risk Scanner | CipherX1">
-<meta property="og:description" content="RugAlert reads public XPR chain + Simple DEX data and flags the conditions that make a rug possible — before a bot ever enters the pool. Read-only, explainable, non-custodial.">
+<meta property="og:description" content="RugAlert reads public XPR chain data and the Metal X DEX and flags the rug conditions it checks — before a bot trades. Read-only, explainable, non-custodial.">
 <meta property="og:url" content="https://cipherx1logistics.com/rugalert.html">
 <meta property="og:image" content="https://cipherx1logistics.com/icon.png">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:site" content="@cipherx1llc">
 <meta name="twitter:title" content="RugAlert — XPR Rug-Pull Risk Scanner | CipherX1">
-<meta name="twitter:description" content="RugAlert reads public XPR chain + Simple DEX data and flags the conditions that make a rug possible — before a bot ever enters the pool. Read-only, explainable, non-custodial.">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "RugAlert", "applicationCategory": "SecurityApplication", "operatingSystem": "Linux, Windows, macOS", "description": "RugAlert reads public XPR chain + Simple DEX data and flags the conditions that make a rug possible — before a bot ever enters the pool. Read-only, explainable, non-custodial.", "url": "https://cipherx1logistics.com/rugalert.html", "publisher": {"@type": "Organization", "name": "CipherX1 Logistics LLC", "url": "https://cipherx1logistics.com/", "logo": "https://cipherx1logistics.com/icon.png"}}</script>
+<meta name="twitter:description" content="RugAlert reads public XPR chain data and the Metal X DEX and flags the rug conditions it checks — before a bot trades. Read-only, explainable, non-custodial.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "RugAlert", "applicationCategory": "SecurityApplication", "operatingSystem": "Linux, Windows, macOS", "description": "RugAlert reads public XPR chain data and the Metal X DEX and flags the rug conditions it checks — before a bot trades. Read-only, explainable, non-custodial.", "url": "https://cipherx1logistics.com/rugalert.html", "publisher": {"@type": "Organization", "name": "CipherX1 Logistics LLC", "url": "https://cipherx1logistics.com/", "logo": "https://cipherx1logistics.com/icon.png"}}</script>
 </head>
 <body>
 <header>
@@ -81,7 +81,7 @@
     <rect x="54" y="50" width="12" height="26" rx="6" fill="url(#g)"/><circle cx="60" cy="84" r="6" fill="url(#g)"/>
   </svg>
   <h1><span class="brand">RugAlert™</span></h1>
-  <div class="tagl">Rug-Pull Risk Scanner · Simple DEX · XPR L1</div>
+  <div class="tagl">Rug-Pull Risk Scanner · XPR Network</div>
   <p class="lead">A token's only as safe as its liquidity, its holders, and the hands that launched it. RugAlert reads the <b>public</b> chain and flags the conditions that make a rug possible — and names exactly which ones — <b>before a bot ever enters the pool</b>. Read-only. Explainable. Non-custodial.</p>
   <div class="badges">
     <span class="badge">👁️ <b>Read-only</b></span>
@@ -102,8 +102,8 @@
   <section class="sec">
     <h2>What It Catches</h2>
     <div class="mission">
-      <p>A rug pull isn't magic — it's a loaded gun anyone can read on-chain: <b>liquidity that isn't locked</b>, a <b>handful of wallets</b> holding the float, a <b>contract owner</b> who kept the mint keys, and often a <b>throwaway deployer</b> with a trail of dead tokens behind them.</p>
-      <p>RugAlert reads all of it, scores it across three independent lenses, and tells you <b>exactly which conditions fired</b>. It doesn't accuse a token or promise it's safe — it shows you the structural risk and lets you decide. For trading bots, it's the pre-trade gate: <b>ask before you ape</b>.</p>
+      <p>Today RugAlert checks: whether the token's <b>owner keys are still live</b>, <b>account age</b>, <b>create/issue history</b>, the auditable <b>known-rugs list</b>, whether a <b>Metal X market</b> is active, and the on-chain <b>agent score</b>. Liquidity locks, holder concentration and trade velocity are coming. It reads the chain only: it can't see Telegram, X or other social channels.</p>
+      <p>RugAlert scores what it checks across three independent lenses and tells you <b>exactly which conditions fired</b>. It doesn't accuse a token or promise it's safe — it shows you the structural risk and lets you decide. For trading bots, it's the pre-trade gate: <b>ask before you ape</b>.</p>
       <p><b>It never signs, holds a key, or moves a cent.</b> It only ever reads public data and reports what it sees.</p>
     </div>
   </section>
@@ -111,8 +111,8 @@
   <section class="sec">
     <h2>How It Scores — Three Lenses</h2>
     <div class="grid">
-      <div class="pr"><h3><span>🧱</span>Pool structure</h3><p>Liquidity lock, top-holder concentration, on-chain tx velocity, and whether the owner still holds privilege keys — the four classic rug vectors.</p></div>
-      <div class="pr"><h3><span>🕵️</span>Deployer reputation</h3><p>How old the launching account is and whether it's launched-and-dumped before. A clean pool from a serial rugger isn't clean.</p></div>
+      <div class="pr"><h3><span>🧱</span>Pool structure</h3><p>Whether the token contract's owner or active keys are still live, and whether the token has an active Metal X market. Liquidity-lock, holder-concentration and velocity checks aren't in live scans yet.</p></div>
+      <div class="pr"><h3><span>🕵️</span>Deployer reputation</h3><p>How old the token's account is, how many token create/issue actions it shows, and whether it's on the known-rugs list, a plain text file anyone can audit.</p></div>
       <div class="pr"><h3><span>⭐</span>Bot score</h3><p>Pulls the on-chain agent reputation (ProtonNZ's agentfeed) so you score the <b>counterparty</b>, not just the pool.</p></div>
     </div>
   </section>
@@ -120,10 +120,10 @@
   <section class="sec">
     <h2>The Moment It Matters</h2>
     <div class="steps">
-      <div class="step"><div class="n">1</div><div class="t"><b>Watch</b><p>RugAlert reads pool state, holders, owner authority and deployer history, with endpoint failover so a slow or dead node can't blind it.</p></div></div>
-      <div class="step"><div class="n">2</div><div class="t"><b>Detect</b><p>Unlocked liquidity, a live owner key, a lowered threshold, a bot-pumped launch — flagged the instant it forms.</p></div></div>
-      <div class="step"><div class="n">3</div><div class="t"><b>Alert</b><p>An explainable verdict naming every condition that fired — to your terminal or your bot's pre-trade gate. It never issues a CRITICAL call on data it couldn't fully read.</p></div></div>
-      <div class="step"><div class="n">4</div><div class="t"><b>Halt</b><p>Your bot reads <code>[HALT]</code> and never enters the pool. You keep your money. The rug pulls on someone else.</p></div></div>
+      <div class="step"><div class="n">1</div><div class="t"><b>Watch</b><p>Reads owner authority, account history, market status and agent reputation from a public XPR node.</p></div></div>
+      <div class="step"><div class="n">2</div><div class="t"><b>Detect</b><p>A live owner key, a fresh account, an account on the known-rugs list, no active market, a low agent score: flagged each time you scan.</p></div></div>
+      <div class="step"><div class="n">3</div><div class="t"><b>Alert</b><p>An explainable verdict naming every condition that fired — to your terminal or your bot's pre-trade gate. It never issues a CRITICAL call on data it couldn't fully read. Live scans read from one node today, so the strongest live verdict is ELEVATED.</p></div></div>
+      <div class="step"><div class="n">4</div><div class="t"><b>Halt</b><p>Your bot reads a one-line verdict, <code>[OK]</code>, <code>[WARN]</code> or <code>[HALT]</code>, before it trades. Live scans can't return <code>[HALT]</code> until cross-checked reads ship, so today the strongest live answer is <code>[WARN]</code>.</p></div></div>
     </div>
   </section>
 
@@ -140,7 +140,7 @@
       <div class="plan">
         <div class="nm">🛰️ RugAlert Pro</div>
         <div class="amt">$4<small> / month</small></div>
-        <ul><li>Local bot oracle (fast pre-trade gate)</li><li>Live rug alerts <span style="color:#6f7684">· mobile push on the roadmap</span></li><li>Watch more pools</li><li>Fleet / multi-bot access</li></ul>
+        <ul><li>Local bot oracle (fast pre-trade gate)</li><li>Any trading bot on this computer can ask the oracle</li></ul>
         <a class="cta" href="rugalert-checkout.html">Get Pro — $4/mo</a>
         <div style="font-size:11px;color:#6f7684;margin-top:9px;font-style:italic">Priced in USD, charged in live XPR — stays ~$4 even as XPR climbs. Never balloons.</div>
       </div>
@@ -152,7 +152,7 @@
     <h2>Who It's For</h2>
     <div class="chips">
       <span class="chip"><b>Agentic trading bots</b></span>
-      <span class="chip"><b>Simple DEX</b> traders</span>
+      <span class="chip"><b>XPR</b> traders</span>
       <span class="chip"><b>DeFi</b> degens who want to survive</span>
       <span class="chip"><b>Pools &amp; LPs</b> watching their backs</span>
       <span class="chip"><b>Anyone</b> tired of getting rugged</span>
@@ -177,7 +177,7 @@
 <footer>
   <div><span class="mark">CipherX1 Logistics</span> · Agentic-AI Security</div>
   <div style="margin-top:8px">Read-only · Explainable · Non-custodial · XPR ⚛️</div>
-  <div style="margin-top:8px;color:#9aa1ad"><b style="color:#cdd2db">Architected &amp; developed by King Power Allah — CipherX1 Logistics.</b> Custom hardened Rust — <code style="color:#cdd2db">forbid(unsafe_code)</code>, deny-panics, strict no-overflow &amp; bounds-checked lints, a passing test suite, and its verdict, holder-share and payment rules formally verified with Kani. AI accelerated the build; the architecture, the security doctrine, and the custom Rust are human-directed.</div>
+  <div style="margin-top:8px;color:#9aa1ad"><b style="color:#cdd2db">Architected &amp; developed by King Power Allah — CipherX1 Logistics.</b> Custom hardened Rust — <code style="color:#cdd2db">forbid(unsafe_code)</code>, deny-panics, strict no-overflow &amp; bounds-checked lints, a passing test suite, and its verdict and payment rules formally verified with Kani. AI accelerated the build; the architecture, the security doctrine, and the custom Rust are human-directed.</div>
   <div style="margin-top:8px">8 — Build or Destroy — peace · <a href="https://x.com/cipherx1llc">@cipherx1llc</a></div>
   <div class="legal">Rust is a trademark of the Rust Foundation. CipherX1 Logistics is an independent project, not affiliated with or endorsed by the Rust Foundation. RugAlert reports structural risk from public on-chain data and is not financial advice. A verdict is not a guarantee a token is safe or unsafe — always do your own research.</div>
   <div style="margin-top:8px;font-size:11px;color:#565c68">CipherX1™, PayShield™, Bot Blockk™, KeyGuardian™, RugAlert™, Rust Matrix™ and Agentic Rust Coding Loop™ are trademarks of CipherX1 Logistics LLC.</div>
