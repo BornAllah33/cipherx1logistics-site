@@ -32,16 +32,19 @@ jobs:
         env:
           FTC_API_KEY: ${{ secrets.FTC_API_KEY }}
         run: tools/ftc-feed/target/release/ftc-feed fetch data/ftc/days 450
-      - name: Build and sign the 30-day list
+      - name: Build and sign the list (up to 30 days)
         env:
           FTC_SIGN_KEY: ${{ secrets.FTC_SIGN_KEY }}
           FTC_HYBRID_KEY: ${{ secrets.FTC_HYBRID_KEY }}
         run: tools/ftc-feed/target/release/ftc-feed build data/ftc/days data/ftc-reports.txt data/ftc-reports.sig
-      - name: Publish
+      - name: Publish (one GitHub-signed commit through the API)
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data
+          git add -A data
           if git diff --cached --quiet; then echo "no change"; exit 0; fi
-          git commit -q -m "FTC reported numbers: $(date -u +%F)"
-          git push -q
+          python3 tools/ftc-feed/publish.py "$GITHUB_REPOSITORY" "$GITHUB_REF_NAME" "$(git rev-parse HEAD)" "FTC reported numbers: $(date -u +%F)" > "$RUNNER_TEMP/commit.json"
+          oid=$(gh api graphql --input "$RUNNER_TEMP/commit.json" -q '.data.createCommitOnBranch.commit.oid')
+          [ -n "$oid" ] || { echo "the API commit failed"; exit 1; }
+          echo "committed $oid"
+          gh api "repos/$GITHUB_REPOSITORY/commits/$oid" -q '"verification: \(.commit.verification.verified) \(.commit.verification.reason)"'
